@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Naco — Mon appli du restaurant</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B2A3D">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#1B2A3D;--terra:#C8763E;--cream:#FAF6F0;--line:#E3D9CC;--ink:#1B2A3D;--muted:#5B6472;--soft:#F3ECE2;--ok:#1F5130;--okbg:#E8F2EA;--warn:#8A3D12;--warnbg:#FBEAE0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header.top{background:var(--navy);color:var(--cream);padding:18px 16px 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Georgia,serif;font-weight:900;font-size:28px;letter-spacing:.32em}
+.logo small{display:block;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.4em;color:var(--terra);font-weight:700;margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.lnk.terra{background:var(--terra);color:#fff}.lnk.cream{background:var(--cream);color:var(--navy)}.lnk.navy{background:var(--navy);color:var(--cream)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 0}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tab{flex:1 1 auto;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:15px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+main{padding:18px 0 90px}
+section.blk{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+section.blk>h2{font-family:Georgia,serif;font-size:22px;margin:0 0 4px}
+.cap{color:var(--muted);font-size:14px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+input.t,textarea.t,select.t{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #D5C9BA;background:#fff;color:var(--ink);font-size:16px;font-family:inherit}
+textarea.t{min-height:130px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--terra);border-color:var(--terra);color:#fff}
+.chip.sm{padding:5px 10px;font-size:13px}
+.dish{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:#fff}
+.dish.off{opacity:.5}
+.dish .n{flex:2 1 200px;font-family:Georgia,serif}.dish .p{flex:0 1 150px;font-weight:700}.dish .a{flex:2 1 200px;font-size:14px}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px;user-select:none}
+.sw input{display:none}.sw i{width:44px;height:26px;border-radius:99px;background:#CFC5B8;position:relative;transition:.2s;flex:none}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--terra)}.sw input:checked+i:after{left:21px}
+.prev{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--cream)}
+.prev .hd{background:var(--navy);color:var(--cream);text-align:center;padding:14px}
+.prev .bn{background:var(--terra);color:#fff;text-align:center;padding:10px;font-weight:700}
+.prev .hero{height:200px;background:url(images/facade-onaco.jpg) center/cover}
+.prev .menu{padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.prev h4{font-family:Georgia,serif;font-style:italic;color:var(--terra);font-weight:400;font-size:21px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 10px}
+.mi{margin-bottom:9px}.mi .l{display:flex;gap:8px;align-items:baseline;font-family:Georgia,serif}.mi .d{flex:1;border-bottom:1px dotted #C9BBA8}.mi b{white-space:nowrap;font-size:14px}.mi small{color:#6B7280;font-size:12px}
+.infos{padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;font-size:14px}
+.infos>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.hr{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #F0E8DE}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps b{display:block}.steps span{color:var(--muted);font-size:14px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:#fff;padding:0}
+.ph.on{border-color:var(--terra)}.ph img{width:100%;height:100px;object-fit:cover;display:block}.ph div{font-size:13px;font-weight:700;padding:4px;text-align:center;color:var(--navy)}
+.upl{display:inline-block;text-align:center;margin:10px 0}
+canvas#story{width:100%;max-width:300px;height:auto;border-radius:16px;display:block;margin:0 auto 12px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.hist{display:flex;flex-wrap:wrap;gap:12px}.hist .c{width:150px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.hist img{width:100%;border-radius:8px;cursor:pointer;display:block}.hist .tt{font-size:13px;font-weight:700;margin:6px 0 2px}.hist .dt{font-size:11px;color:var(--muted);margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:12px}.bar div{height:100%;background:var(--terra)}
+.idea{border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.idea.done{border-color:var(--terra)}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.pill.n{background:var(--navy);color:var(--cream)}.pill.t{background:var(--terra);color:#fff}
+.txt{white-space:pre-wrap;font-size:14px;line-height:21px;background:var(--soft);border-radius:10px;padding:12px;max-height:220px;overflow:auto}
+.tip{font-size:13px;color:var(--muted)}
+.wk{font-family:Georgia,serif;font-size:20px;margin:14px 0 10px}
+.qr{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.qr canvas{width:190px;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.qr .u{font-size:11px;color:var(--muted);word-break:break-all}
+.qr .ph0{height:190px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;padding:12px}
+.box{background:var(--soft);border-radius:14px;padding:14px}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.w{background:var(--warnbg);color:var(--warn)}
+.out{white-space:pre-wrap;font-size:15px;line-height:22px;border-radius:12px;padding:14px;background:#fff}
+.out.pub{border:2px solid var(--terra)}.out.priv{border:2px dashed var(--navy)}
+.why div{font-size:13px;color:var(--muted);margin-top:4px}
+.err{color:#B42318;font-size:13px}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #F0E8DE;cursor:pointer}
+.cl input{width:22px;height:22px;accent-color:var(--terra);flex:none;margin-top:1px}
+.cl .dn{text-decoration:line-through;color:var(--muted)}
+details summary{cursor:pointer;font-family:Georgia,serif;font-size:20px;font-weight:700}
+ul.rules{margin:10px 0 0;padding-left:20px}ul.rules li{margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center;z-index:50}
+#toast.on{opacity:1}
+#fallback{display:none}#fallback.on{display:block}
+.hide{display:none!important}
+@media (max-width:640px){nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tab{padding:8px 6px;font-size:13px}nav.tabs{padding:6px 0}}
+footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">
+  <div class="logo">O NACO<small>RESTAURANT · LE PERREUX-SUR-MARNE</small></div>
+  <div class="links"><a class="lnk terra js-insta" href="https://www.instagram.com/onaco_restaurant/" target="_blank" rel="noopener">📷 Ouvrir @onaco_restaurant</a><a class="lnk cream" href="./" target="_blank" rel="noopener">🌐 Voir mon site</a></div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+  <button class="tab on" data-tab="site">🏠 Mon site</button>
+  <button class="tab" data-tab="story">📸 Créer une Story</button>
+  <button class="tab" data-tab="idees">🗓️ Mes idées &amp; Calendrier</button>
+  <button class="tab" data-tab="avis">⭐ Fiche Google &amp; Avis</button>
+</div></nav>
+<main class="wrap">
+<section class="blk" id="fallback"><h2>Texte à copier</h2><p class="cap">La copie automatique est bloquée sur cet appareil : sélectionnez le texte ci-dessous.</p><textarea class="t" id="fallbackText" style="min-height:180px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="fallbackClose">Fermer</button></div></section>
+
+<!-- ============ MON SITE ============ -->
+<div id="p-site" class="pane">
+<section class="blk"><h2>1. Mes informations</h2><p class="cap">Tout s’enregistre tout seul sur cet appareil.</p>
+  <div class="grid2">
+    <div><label class="f" for="f-address">📍 Adresse</label><input class="t" id="f-address" data-k="address" placeholder="À compléter (ex. numéro et rue)"></div>
+    <div><label class="f" for="f-phone">📞 Téléphone</label><input class="t" id="f-phone" data-k="phone" placeholder="À compléter" inputmode="tel"></div>
+    <div><label class="f" for="f-banner">📣 Message du moment / Plat du jour (bandeau)</label><input class="t" id="f-banner" data-k="banner" placeholder="Ex. Ce midi : Naco na pedra, 29 €"></div>
+    <div><label class="f" for="f-insta">📷 Lien Instagram</label><input class="t" id="f-insta" data-k="insta"></div>
+  </div>
+  <div class="grid2" id="hoursBox" style="margin-top:14px"></div>
+</section>
+<section class="blk"><h2>2. Ma carte</h2><p class="cap">Touchez un nom ou un prix pour le changer. L’interrupteur cache un plat sans le supprimer.</p>
+  <div class="row" id="catBar" style="margin-bottom:12px"></div>
+  <div id="dishList"></div>
+  <div class="row" style="margin-top:6px"><button class="btn pri" id="addDish">➕ Ajouter un plat</button><button class="btn" id="resetAll">↩️ Réinitialiser tout</button></div>
+</section>
+<section class="blk"><h2>3. Aperçu en direct</h2><div id="preview"></div></section>
+<section class="blk"><h2>4. Mettre mon site à jour</h2>
+  <div class="row"><button class="btn pri" id="dlSite">⬇️ Télécharger mon site mis à jour (index.html)</button><button class="btn" id="copyRecap">📋 Copier le récap de mes modifications</button></div>
+  <ol class="steps">
+    <li><b>Créez un dossier « onaco-site » sur votre ordinateur</b><span>Glissez-y le fichier index.html téléchargé (les photos se chargent toutes seules depuis votre site actuel).</span></li>
+    <li><b>Ouvrez <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a></b><span>Depuis un ordinateur, connecté à votre compte gratuit.</span></li>
+    <li><b>Glissez le dossier dans le grand cadre</b><span>Quelques secondes plus tard, votre site est à jour. C’est tout !</span></li>
+  </ol>
+</section>
+</div>
+
+<!-- ============ STORY ============ -->
+<div id="p-story" class="pane hide">
+<section class="blk"><h2>1. Choisissez un modèle</h2><div class="row" id="tplBar"></div></section>
+<div class="grid2">
+<section class="blk"><h2>2. Photo et textes</h2>
+  <div class="photos" id="photoBar"></div>
+  <label class="chip upl" id="uplLabel">📱 Importer ma photo (téléphone ou ordinateur)<input type="file" accept="image/*" id="fileIn" class="hide"></label>
+  <div style="margin-bottom:10px"><label class="f" for="s-title">Titre</label><input class="t" id="s-title" data-s="title"></div>
+  <div style="margin-bottom:10px"><label class="f" for="s-subtitle">Sous-titre / Prix</label><input class="t" id="s-subtitle" data-s="subtitle" placeholder="Ex. Naco na pedra · 29 €"></div>
+  <div style="margin-bottom:10px"><label class="f" for="s-dish">…ou choisir un plat de ma carte</label><select class="t" id="s-dish"></select></div>
+  <div style="margin-bottom:8px"><label class="f" for="s-badge">Badge</label><input class="t" id="s-badge" data-s="badge" placeholder="Ex. Ce midi"></div>
+  <div class="row" id="badgeBar"></div>
+</section>
+<section class="blk"><h2>3. Votre Story</h2>
+  <canvas id="story" width="1080" height="1920"></canvas>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="dlStory">⬇️ Télécharger la Story (PNG)</button><button class="btn" id="copyCaption">📋 Copier la légende &amp; hashtags</button><a class="lnk navy js-insta" href="https://www.instagram.com/onaco_restaurant/" target="_blank" rel="noopener">📷 Ouvrir @onaco_restaurant</a></div>
+  <div id="pngBox" class="hide" style="text-align:center;font-size:13px;color:var(--muted);margin-top:10px">Sur téléphone : si rien ne s’est enregistré, appuyez longuement sur l’image puis « Enregistrer ».<img id="pngImg" alt="Votre story prête" style="width:120px;display:block;margin:8px auto 0;border-radius:8px"></div>
+</section>
+</div>
+<section class="blk hide" id="histBlk"><h2>Mes stories préparées</h2><p class="cap">Touchez une story pour la reprendre.</p><div class="hist" id="hist"></div></section>
+</div>
+
+<!-- ============ IDÉES ============ -->
+<div id="p-idees" class="pane hide">
+<section class="blk"><h2 id="calTitle">Mon calendrier de 2 semaines</h2><p class="cap">Glissez d’un jour si le restaurant est fermé. Les heures sont de simples suggestions.</p>
+  <div class="bar"><div id="calBar" style="width:0"></div></div>
+  <div id="calBox"></div>
+</section>
+<section class="blk"><details><summary>De belles photos en 5 gestes</summary>
+  <ol class="steps">
+    <li><b>Dos à la grande fenêtre</b><span>Le plat dans la lumière du jour, le fond vers l’intérieur (bois, vins, fauteuils ocre).</span></li>
+    <li><b>Gardez la chaleur des lampes</b><span>Pas de flash : il écrase les couleurs.</span></li>
+    <li><b>Rapprochez-vous</b><span>L’assiette doit presque remplir l’écran.</span></li>
+    <li><b>Téléphone debout, à deux mains</b><span>Chaque plan dure 3 à 5 secondes ; calez les coudes pour rester stable.</span></li>
+    <li><b>Une musique simple</b><span>Choisissez-la dans la liste d’Instagram ; gardez le son de salle seulement pour un joli détail.</span></li>
+  </ol></details></section>
+</div>
+
+<!-- ============ AVIS ============ -->
+<div id="p-avis" class="pane hide">
+<section class="blk"><h2>1. Ma fiche Google, pas à pas</h2><p class="cap">Cochez au fur et à mesure : c’est enregistré sur cet appareil.</p>
+  <div class="cl" id="gbList"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="copyHours">📋 Copier mes horaires pour Google</button></div>
+</section>
+<section class="blk"><h2>2. Mes QR codes à imprimer</h2><p class="cap">À poser au comptoir ou sur les tables. Ils se mettent à jour tout seuls.</p>
+  <label class="f" for="f-google">⭐ Mon lien d’avis Google</label><input class="t" id="f-google" data-k="google" placeholder="Collez ici votre lien (ex. https://g.page/r/…/review)">
+  <p class="tip">Où le trouver : sur Google, cherchez « O Naco », ouvrez votre fiche d’établissement, touchez « Demander des avis » puis « Copier le lien ».</p>
+  <div class="grid3" id="qrBox"></div>
+</section>
+<section class="blk"><h2>3. Mon assistant de réponse aux avis</h2><p class="cap">Collez l’avis, choisissez la note : la réponse s’écrit toute seule.</p>
+  <div class="grid2">
+    <div>
+      <label class="f" for="r-text">L’avis du client</label><textarea class="t" id="r-text" placeholder="Collez ici l’avis reçu sur Google ou Instagram…"></textarea>
+      <label class="f" style="margin-top:12px">La note</label><div class="row" id="starBar"></div>
+      <label class="f" style="margin-top:12px">Où est l’avis ?</label><div class="row" id="platBar"></div>
+      <div style="margin-top:12px"><label class="f" for="r-name">Prénom du client (facultatif)</label><input class="t" id="r-name" placeholder="Ex. Sophie"></div>
+      <div style="margin-top:12px" id="aggrBox"><label class="sw"><input type="checkbox" id="r-aggr"><i></i>Avis agressif ou de mauvaise foi (réponse posée, 3 lignes)</label></div>
+      <div style="margin-top:12px"><label class="sw"><input type="checkbox" id="r-attn" checked><i></i>Proposer une attention discrète</label></div>
+      <div style="margin-top:12px" id="attSelBox"><label class="f" for="r-att" id="r-attLabel">Attention</label><select class="t" id="r-att"></select></div>
+      <div class="box" style="margin-top:12px"><b>🔎 Ce que l’assistant a compris</b><div id="anaBox" style="margin-top:6px"></div></div>
+    </div>
+    <div id="replyBox"></div>
+  </div>
+</section>
+<section class="blk"><h2>4. Réglage de mes attentions discrètes</h2><p class="cap">Choisissez votre geste pour chaque situation, ou écrivez le vôtre (ex. « un assortiment de rissóis »).</p><div class="grid3" id="attSettings"></div></section>
+<section class="blk"><details><summary>Mes règles d’or</summary><ul class="rules">
+  <li>Jamais d’alcool promis dans une réponse publique (Loi Évin) : ni porto, ni digestif, ni apéritif.</li>
+  <li>Jamais de remise en « % » ni de code promo : uniquement des attentions de la maison, à la portugaise. Obrigado !</li>
+  <li>Jamais d’offre annoncée en public sur un avis 1★ ou 2★ : le geste se propose en message privé.</li>
+  <li>Jamais de geste conditionné à une note ou à la modification d’un avis.</li>
+  <li>Chaque réponse se termine par une invitation chaleureuse à revenir chez O Naco.</li>
+</ul></details></section>
+</div>
+</main>
+<footer class="ft">O Naco · Spécialité portugaise · Le Perreux-sur-Marne · Vos données restent sur cet appareil.</footer>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var NAVY="#1B2A3D",TERRA="#C8763E",CREAM="#FAF6F0";
+var SITE="https://maxmenrealten.github.io/ONACO-/",SITE_SHORT="maxmenrealten.github.io/ONACO-",INSTA="https://www.instagram.com/onaco_restaurant/",HANDLE="@onaco_restaurant";
+var HASHTAGS="#ONaco #OnacoRestaurant #LePerreuxSurMarne #LePerreux #ValDeMarne #94 #NogentSurMarne #FontenaySousBois #BrySurMarne #BordsDeMarne #CuisinePortugaise #RestaurantPortugais #GastronomiePortugaise";
+var CATS=["Entrées","Poissons","Viandes","Desserts"];
+function D(id,cat,name,price,note){return {id:id,cat:cat,name:name,price:price,note:note||"",on:true};}
+var PG="Pommes grillées à l’ail, haricots verts",PV="Pommes vapeur, haricots verts",FS="Frites, salade, haricots noirs et riz";
+var DISHES=[
+D("e1","Entrées","Gésier","9 €"),D("e2","Entrées","Chorizo grillé","11 €"),D("e3","Entrées","Camembert rôti, miel","10 €"),
+D("e4","Entrées","Panapizza","11 €"),D("e5","Entrées","Tartare de saumon & avocat","13,50 €"),D("e6","Entrées","Crevette à l’ail","18 €"),
+D("e7","Entrées","Salade de poulpe","21 €"),D("e8","Entrées","Rissóis assortiment","10 €"),D("e9","Entrées","Entrée à partager","50 €"),
+D("p1","Poissons","Poulpe à l’algarveiro","28 €",PG),D("p2","Poissons","Morue à l’algarveiro","29 €",PG),
+D("p3","Poissons","Morue à narcisa","29 €","Frites, salade"),D("p4","Poissons","Morue à bras","29 €","Salade"),
+D("p5","Poissons","Daurade","30 €",PV),D("p6","Poissons","Saumon","30 €",PV),
+D("v1","Viandes","Naco na pedra","29 € (1 pers.)","Frites, salade"),D("v2","Viandes","Picanha","30 € (1 pers.)",FS),
+D("v3","Viandes","Picanha","56 € (2 pers.)",FS),D("v4","Viandes","Brochette de bœuf","30 € (1 pers.)",FS),
+D("v5","Viandes","Brochette mixte","28 € (1 pers.)",FS),D("v6","Viandes","Faux-filet","29 € (1 pers.)"),
+D("v7","Viandes","Côte de bœuf 400 g flambée","30 € (1 pers.)",PG),D("v8","Viandes","Côte de bœuf Tomahawk flambée 1,2 kg","90 € (2 à 3 pers.)","Frites, salade et riz"),
+D("v9","Viandes","Coquelet","19 € (1 pers.)","Frites, riz"),D("v10","Viandes","Viande de porc aux coques","20 € (1 pers.)"),
+D("v11","Viandes","Steak à la portugaise","29 € (1 pers.)","Frites, riz"),D("v12","Viandes","Ribs de porc","20 € (1 pers.)","Frites, riz"),
+D("v13","Viandes","Rodilhão (veau)","29 € (1 pers.)"),D("v14","Viandes","Francesina","20 € (1 pers.)"),
+D("s1","Desserts","Cheesecake fruits rouges","9 €"),D("s2","Desserts","Tiramisù maison","9 €"),D("s3","Desserts","Crème brûlée vanille","8 €"),
+D("s4","Desserts","Gâteau biscuits","9 €"),D("s5","Desserts","Brookie","10 €"),D("s6","Desserts","Salade de fruits","8 €"),
+D("s7","Desserts","Café gourmand","15 €"),D("s8","Desserts","Pudding","9 €")];
+var HOURS=[{day:"Lundi",text:"Fermé"},{day:"Mardi – Jeudi",text:"12h00–16h00 / 19h00–23h00"},{day:"Vendredi – Samedi",text:"12h00–16h00 / 19h00–02h00"},{day:"Dimanche",text:"12h00–15h00 / 19h00–23h30"}];
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function defaultSite(){return {address:"",phone:"",banner:"",insta:INSTA,google:"",hours:clone(HOURS),dishes:clone(DISHES)};}
+function load(k,f){try{var s=localStorage.getItem(k);return s?JSON.parse(s):f;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+var toastT=null;
+function say(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on");},2800);}
+function copy(text,ok){
+  function fb(){try{var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var r=document.execCommand("copy");document.body.removeChild(ta);return r;}catch(e){return false;}}
+  function fail(){$("fallbackText").value=text;$("fallback").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});say("Copie bloquée : le texte est affiché en haut.");}
+  function done(){$("fallback").classList.remove("on");say(ok);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){if(fb())done();else fail();});}
+  else{if(fb())done();else fail();}
+}
+function downloadUrl(name,url){var a=document.createElement("a");a.href=url;a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();}
+var site=Object.assign(defaultSite(),load("onaco-site-v1",{}));
+function saveSite(){save("onaco-site-v1",site);}
+/* ---------------- Site autonome ---------------- */
+function buildSite(s){
+  function img(f){return SITE+"images/"+f;}
+  var menu=CATS.map(function(c){var items=s.dishes.filter(function(x){return x.cat===c&&x.on&&x.name.trim();});if(!items.length)return "";
+    return '<div class="cat"><h3>'+esc(c)+"</h3><ul>"+items.map(function(x){return '<li><div class="row"><span class="n">'+esc(x.name)+'</span><span class="dots"></span><span class="p">'+esc(x.price)+"</span></div>"+(x.note.trim()?'<div class="note">'+esc(x.note)+"</div>":"")+"</li>";}).join("")+"</ul></div>";}).join("");
+  var hours=s.hours.map(function(h){return "<li><b>"+esc(h.day)+"</b><span>"+esc(h.text)+"</span></li>";}).join("");
+  var tel=s.phone.trim();
+  var contact=(s.address.trim()?"<p>📍 "+esc(s.address.trim())+"</p>":"<p>📍 Le Perreux-sur-Marne</p>")+
+    (tel?'<p>📞 <a href="tel:'+esc(tel.replace(/[^+\d]/g,""))+'">'+esc(tel)+"</a></p>":"")+
+    '<p>📷 <a href="'+esc(s.insta||INSTA)+'" target="_blank" rel="noopener">@onaco_restaurant</a></p>'+
+    (s.google.trim()?'<p>⭐ <a href="'+esc(s.google.trim())+'" target="_blank" rel="noopener">Laissez-nous un avis Google</a></p>':"");
+  return '<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+  '<title>O Naco — Spécialité portugaise · Le Perreux-sur-Marne</title>\n'+
+  '<meta name="description" content="O Naco, restaurant de spécialité portugaise au Perreux-sur-Marne. Entrées, poissons, viandes et desserts : la carte, simplement.">\n'+
+  '<meta property="og:image" content="'+img("facade-onaco.jpg")+'">\n<style>\n'+
+  "*{box-sizing:border-box}body{margin:0;background:"+CREAM+";color:"+NAVY+";font-family:Georgia,'Times New Roman',serif;line-height:1.5}\n"+
+  "a{color:"+TERRA+"}header{background:"+NAVY+";color:"+CREAM+";text-align:center;padding:22px 16px}\n"+
+  ".logo{font-size:30px;font-weight:900;letter-spacing:.35em}.sub{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.4em;color:"+TERRA+";margin-top:4px}\n"+
+  ".banner{background:"+TERRA+";color:#fff;text-align:center;padding:12px 16px;font-family:Arial,sans-serif;font-weight:bold}\n"+
+  ".hero{position:relative;height:62vh;min-height:340px;background:url('"+img("facade-onaco.jpg")+"') center/cover}\n"+
+  ".hero div{position:absolute;left:0;right:0;bottom:0;padding:32px 20px;background:linear-gradient(transparent,rgba(27,42,61,.9));color:"+CREAM+";text-align:center}\n"+
+  ".hero h1{margin:0;font-size:34px;font-weight:400}.hero p{margin:6px 0 0;font-family:Arial,sans-serif;letter-spacing:.15em;font-size:13px;text-transform:uppercase}\n"+
+  "main{max-width:1040px;margin:0 auto;padding:40px 18px}h2{font-weight:400;font-size:32px;margin:0 0 6px}.bar{width:60px;height:2px;background:"+TERRA+";margin-bottom:28px}\n"+
+  ".menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}.cat h3{font-style:italic;color:"+TERRA+";font-weight:400;font-size:24px;border-bottom:1px solid #e3d9cc;padding-bottom:8px;margin:0 0 14px}\n"+
+  ".cat ul{list-style:none;margin:0;padding:0}.cat li{margin:0 0 14px}.row{display:flex;align-items:baseline;gap:8px}.n{font-size:17px}.dots{flex:1;border-bottom:1px dotted #c9bba8}.p{white-space:nowrap;font-weight:bold}\n"+
+  ".note{font-family:Arial,sans-serif;font-size:13px;color:#6b7280}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:48px 0}\n"+
+  ".photos img{width:100%;height:360px;object-fit:cover;border-radius:6px}.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;background:#fff;border:1px solid #e3d9cc;border-radius:8px;padding:26px}\n"+
+  ".infos ul{list-style:none;padding:0;margin:0}.infos li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f0e8de;font-family:Arial,sans-serif;font-size:14px}\n"+
+  ".infos p{font-family:Arial,sans-serif;font-size:15px;margin:0 0 10px}footer{background:"+NAVY+";color:"+CREAM+";text-align:center;padding:26px 16px;font-family:Arial,sans-serif;font-size:12px;margin-top:40px}\n"+
+  "</style></head><body>\n"+
+  '<header><div class="logo">O NACO</div><div class="sub">RESTAURANT</div></header>\n'+
+  (s.banner.trim()?'<div class="banner">'+esc(s.banner.trim())+"</div>\n":"")+
+  '<section class="hero"><div><h1>Spécialité portugaise</h1><p>Le Perreux-sur-Marne</p></div></section>\n'+
+  '<main><h2>La carte</h2><div class="bar"></div><div class="menu">'+menu+"</div>\n"+
+  '<div class="photos"><img src="'+img("salle-onaco.jpg")+'" alt="La salle d’O Naco"><img src="'+img("bar-onaco.jpg")+'" alt="Le bar d’O Naco"></div>\n'+
+  '<h2>Horaires &amp; contact</h2><div class="bar"></div><div class="infos"><ul>'+hours+"</ul><div>"+contact+"</div></div></main>\n"+
+  '<footer><div style="font-family:Georgia,serif;font-size:18px;letter-spacing:.3em;font-weight:900">O NACO</div><p>© 2026 O Naco — Spécialité portugaise · Le Perreux-sur-Marne</p></footer>\n</body></html>';
+}
+function buildRecap(s){
+  var L=[];
+  if(s.address.trim())L.push("• Adresse : "+s.address.trim());
+  if(s.phone.trim())L.push("• Téléphone : "+s.phone.trim());
+  if(s.banner.trim())L.push("• Message du moment : « "+s.banner.trim()+" »");
+  if(s.insta.trim()!==INSTA)L.push("• Lien Instagram : "+s.insta.trim());
+  if(s.google.trim())L.push("• Lien d’avis Google : "+s.google.trim());
+  s.hours.forEach(function(h,i){if(HOURS[i]&&h.text!==HOURS[i].text)L.push("• Horaires "+h.day+" : "+h.text);});
+  s.dishes.forEach(function(x){
+    var o=DISHES.filter(function(y){return y.id===x.id;})[0];
+    if(!o){if(x.name.trim())L.push("• Nouveau plat ("+x.cat+") : "+x.name+(x.price?" — "+x.price:"")+(x.on?"":" (masqué)"));return;}
+    var ch=[];if(x.name!==o.name)ch.push("nouveau nom « "+x.name+" »");if(x.price!==o.price)ch.push("prix "+o.price+" → "+x.price);
+    if(x.note!==o.note)ch.push("accompagnement « "+x.note+" »");if(!x.on)ch.push("masqué de la carte");
+    if(ch.length)L.push("• "+o.name+" ("+o.price+") : "+ch.join(", "));
+  });
+  if(!L.length)return "Bonjour ! Pas encore de modification sur le site O Naco pour l’instant.";
+  return "Bonjour ! Voici les modifications à mettre sur le site O Naco :\n\n"+L.join("\n")+"\n\nSite actuel : "+SITE;
+}
+/* ---------------- QR code (niveau M) ---------------- */
+const ECC_M=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26];
+const BLK_M=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+function gfMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x;}return z&255;}
+function rawMods(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+function dataCw(v){return Math.floor(rawMods(v)/8)-ECC_M[v]*BLK_M[v];}
+function makeQr(text){
+  const bytes=Array.from(new TextEncoder().encode(text));
+  let ver=1;
+  for(;ver<=20;ver++){const cc=ver<=9?8:16;if(4+cc+8*bytes.length<=dataCw(ver)*8)break;}
+  if(ver>20)return null;
+  const cap=dataCw(ver)*8;const bits=[];
+  const push=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1);};
+  push(4,4);push(bytes.length,ver<=9?8:16);bytes.forEach(b=>push(b,8));
+  push(0,Math.min(4,cap-bits.length));push(0,(8-bits.length%8)%8);
+  for(let p=0xec;bits.length<cap;p^=0xec^0x11)push(p,8);
+  const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  const nb=BLK_M[ver],ecl=ECC_M[ver],raw=Math.floor(rawMods(ver)/8);
+  const nShort=nb-raw%nb,shortLen=Math.floor(raw/nb);
+  const div=new Array(ecl).fill(0);div[ecl-1]=1;let root=1;
+  for(let i=0;i<ecl;i++){for(let j=0;j<ecl;j++){div[j]=gfMul(div[j],root);if(j+1<ecl)div[j]^=div[j+1];}root=gfMul(root,2);}
+  const blocks=[];let k=0;
+  for(let i=0;i<nb;i++){const len=shortLen-ecl+(i<nShort?0:1);const dat=data.slice(k,k+len);k+=len;
+    const rem=new Array(ecl).fill(0);
+    for(const b of dat){const f=b^rem.shift();rem.push(0);for(let j=0;j<ecl;j++)rem[j]^=gfMul(div[j],f);}
+    if(i<nShort)dat.push(0);blocks.push(dat.concat(rem));}
+  const all=[];
+  for(let i=0;i<blocks[0].length;i++)for(let j=0;j<nb;j++)if(i!==shortLen-ecl||j>=nShort)all.push(blocks[j][i]);
+  const size=ver*4+17;
+  const mods=[],fn=[];for(let y=0;y<size;y++){mods.push(new Array(size).fill(false));fn.push(new Array(size).fill(false));}
+  const setF=(x,y,d)=>{mods[y][x]=d;fn[y][x]=true;};
+  for(let i=0;i<size;i++){setF(6,i,i%2===0);setF(i,6,i%2===0);}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));const x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)setF(x,y,d!==2&&d!==4);}};
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  if(ver>1){const n=Math.floor(ver/7)+2;const step=Math.ceil((ver*4+4)/(n*2-2))*2;const pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(pos[i]+dx,pos[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}}
+  const fmt=(mask)=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;const g=(i)=>((b>>>i)&1)===1;
+    for(let i=0;i<=5;i++)setF(8,i,g(i));setF(8,7,g(6));setF(8,8,g(7));setF(7,8,g(8));for(let i=9;i<15;i++)setF(14-i,8,g(i));
+    for(let i=0;i<8;i++)setF(size-1-i,8,g(i));for(let i=8;i<15;i++)setF(8,size-15+i,g(i));setF(8,size-8,true);};
+  fmt(0);
+  if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const bit=((b>>>i)&1)===1;const a=size-11+i%3,c=Math.floor(i/3);setF(a,c,bit);setF(c,a,bit);}}
+  let bi=0;
+  for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j;const up=((right+1)&2)===0;const y=up?size-1-v:v;
+    if(!fn[y][x]&&bi<all.length*8){mods[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)===1;bi++;}}}
+  const inv=(m,x,y)=>{switch(m){case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return (x+y)%3===0;case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return (x*y)%2+(x*y)%3===0;case 6:return ((x*y)%2+(x*y)%3)%2===0;default:return ((x+y)%2+(x*y)%3)%2===0;}};
+  const applyMask=(m)=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&inv(m,x,y))mods[y][x]=!mods[y][x];};
+  const penalty=()=>{let p=0;for(let y=0;y<size;y++){let run=1;for(let x=1;x<size;x++){if(mods[y][x]===mods[y][x-1]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
+    for(let x=0;x<size;x++){let run=1;for(let y=1;y<size;y++){if(mods[y][x]===mods[y-1][x]){run++;if(run===5)p+=3;else if(run>5)p++;}else run=1;}}
+    let dark=0;for(let y=0;y<size;y++)for(let x=0;x<size;x++){if(mods[y][x])dark++;if(x<size-1&&y<size-1){const c=mods[y][x];if(c===mods[y][x+1]&&c===mods[y+1][x]&&c===mods[y+1][x+1])p+=3;}}
+    p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p;};
+  let best=0,bestP=1e9;
+  for(let m=0;m<8;m++){applyMask(m);fmt(m);const p=penalty();if(p<bestP){bestP=p;best=m;}applyMask(m);}
+  applyMask(best);fmt(best);
+  return mods;
+}
+function paintQr(ctx,mods,x,y,px){var n=mods.length,cell=px/(n+8);ctx.fillStyle="#FFFFFF";ctx.fillRect(x,y,px,px);ctx.fillStyle=NAVY;
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(mods[r][c])ctx.fillRect(Math.floor(x+(c+4)*cell),Math.floor(y+(r+4)*cell),Math.ceil(cell),Math.ceil(cell));}
+/* ---------------- Dessin ---------------- */
+var SERIF="Georgia, 'Times New Roman', serif",SANS="'Helvetica Neue', Arial, sans-serif";
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function spaced(ctx,t,cx,y,sp){var ch=Array.from(t),w=ch.map(function(c){return ctx.measureText(c).width;}),total=w.reduce(function(a,b){return a+b;},0)+sp*(ch.length-1),x=cx-total/2;ctx.textAlign="left";
+  ch.forEach(function(c,i){ctx.fillText(c,x,y);x+=w[i]+sp;});return total;}
+function wrap(ctx,text,maxW){var out=[];String(text).split("\n").forEach(function(para){var line="";para.split(/\s+/).filter(Boolean).forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;});if(line)out.push(line);});return out;}
+function drawStory(c,img,title,subtitle,badge){
+  var ctx=c.getContext("2d"),W=1080,H=1920;
+  ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+  if(img&&img.naturalWidth>0){var s=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);}
+  var g=ctx.createLinearGradient(0,0,0,520);g.addColorStop(0,"rgba(27,42,61,0.88)");g.addColorStop(1,"rgba(27,42,61,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,520);
+  g=ctx.createLinearGradient(0,820,0,H);g.addColorStop(0,"rgba(27,42,61,0)");g.addColorStop(0.4,"rgba(27,42,61,0.82)");g.addColorStop(1,"rgba(27,42,61,0.97)");ctx.fillStyle=g;ctx.fillRect(0,820,W,H-820);
+  ctx.textBaseline="alphabetic";ctx.fillStyle=CREAM;ctx.font="900 96px "+SERIF;spaced(ctx,"O NACO",W/2,210,30);
+  ctx.font="600 30px "+SANS;ctx.fillStyle=TERRA;var tw=spaced(ctx,"RESTAURANT",W/2,268,14);
+  ctx.fillRect(W/2-tw/2-90,257,70,3);ctx.fillRect(W/2+tw/2+20,257,70,3);
+  ctx.font="700 104px "+SERIF;var tl=wrap(ctx,title||" ",920).slice(0,4);
+  ctx.font="italic 54px "+SERIF;var sl=String(subtitle).trim()?wrap(ctx,subtitle,900).slice(0,3):[];
+  var blockH=tl.length*118+(sl.length?30+sl.length*68:0),top=1610-blockH,y=top;
+  if(String(badge).trim()){ctx.font="700 40px "+SANS;var b=badge.trim().toUpperCase(),bw=ctx.measureText(b).width+80,by=top-130;
+    ctx.fillStyle=TERRA;rr(ctx,(W-bw)/2,by,bw,78,39);ctx.fill();ctx.fillStyle="#FFFFFF";ctx.textAlign="center";ctx.fillText(b,W/2,by+53);}
+  ctx.textAlign="center";ctx.fillStyle=CREAM;ctx.font="700 104px "+SERIF;
+  tl.forEach(function(l){y+=104;ctx.fillText(l,W/2,y);y+=14;});
+  if(sl.length){y+=30;ctx.font="italic 54px "+SERIF;ctx.fillStyle="#F3C9A2";sl.forEach(function(l){y+=54;ctx.fillText(l,W/2,y);y+=14;});}
+  ctx.fillStyle=TERRA;ctx.fillRect(W/2-60,1680,120,4);
+  ctx.fillStyle=CREAM;ctx.font="700 50px "+SANS;ctx.textAlign="center";ctx.fillText(HANDLE,W/2,1765);
+  ctx.font="400 34px "+SANS;ctx.fillStyle="rgba(250,246,240,0.85)";ctx.fillText(SITE_SHORT+"  ·  Le Perreux-sur-Marne",W/2,1830);
+}
+function qrPoster(url,label,sub){var mods=makeQr(url);if(!mods)return null;var c=document.createElement("canvas");c.width=1200;c.height=1560;var ctx=c.getContext("2d");
+  ctx.fillStyle=CREAM;ctx.fillRect(0,0,1200,1560);ctx.fillStyle=NAVY;ctx.fillRect(0,0,1200,250);
+  ctx.fillStyle=CREAM;ctx.font="900 92px "+SERIF;spaced(ctx,"O NACO",600,150,28);
+  ctx.fillStyle=TERRA;ctx.font="600 28px "+SANS;spaced(ctx,"RESTAURANT",600,205,12);
+  ctx.fillStyle=NAVY;ctx.font="700 64px "+SERIF;ctx.textAlign="center";ctx.fillText(label,600,360);
+  paintQr(ctx,mods,200,420,800);
+  ctx.fillStyle=TERRA;ctx.fillRect(540,1270,120,4);
+  ctx.fillStyle=NAVY;ctx.font="italic 44px "+SERIF;ctx.textAlign="center";ctx.fillText(sub,600,1350);
+  ctx.font="400 30px "+SANS;ctx.fillStyle="#5b6472";ctx.fillText("Le Perreux-sur-Marne · "+HANDLE,600,1430);return c;}
+/* ---------------- Données stories / calendrier ---------------- */
+var TPLS=[
+ {id:"plat",label:"Plat du jour",f:{title:"Plat du jour",subtitle:"Naco na pedra · 29 €",badge:"Ce midi",photo:"salle"}},
+ {id:"soir",label:"Ce soir chez O Naco",f:{title:"Ce soir, votre table ?",subtitle:"Le Perreux-sur-Marne · dès 19h00",badge:"Ce soir",photo:"facade"}},
+ {id:"weekend",label:"Spécial week-end",f:{title:"Ce week-end, on partage",subtitle:"Tomahawk flambée 1,2 kg · 90 € (2 à 3 pers.)",badge:"Ouvert jusqu'à 02h",photo:"bar"}},
+ {id:"nouveau",label:"Nouveauté carte",f:{title:"Nouveau sur la carte",subtitle:"",badge:"Nouveauté",photo:"salle"}},
+ {id:"libre",label:"Annonce libre",f:{title:"Un petit mot de la maison",subtitle:"",badge:"",photo:"facade"}}];
+var PHOTOS=[{key:"facade",label:"La façade",src:"images/facade-onaco.jpg"},{key:"salle",label:"La salle",src:"images/salle-onaco.jpg"},{key:"bar",label:"Le bar",src:"images/bar-onaco.jpg"}];
+var BADGES=["Ce midi","Ce soir","Sur pierre chaude","Ouvert jusqu'à 02h","Nouveauté","Pour 2 ou 3"];
+var HT_NACO=HASHTAGS+" #NacoNaPedra",HT_MER=HASHTAGS+" #Morue #Poulpe #Bacalhau";
+function I(id,week,day,kind,title,when,tip,text,story){return {id:id,week:week,day:day,kind:kind,title:title,when:when,tip:tip,text:text,story:story};}
+function S(title,subtitle,badge,photo){return {title:title,subtitle:subtitle,badge:badge,photo:photo};}
+var IDEAS=[
+I("i1",1,"Lundi","Publication","Une table portugaise au Perreux","18h – 19h","Le dernier paragraphe invite vos habitués à voter en commentaire : le lendemain, reprenez le score en story.",
+"Une table portugaise au cœur du Perreux-sur-Marne.\n\nDerrière le bandeau bleu nuit et le store terracotta, O Naco vous ouvre une salle intimiste : parquet clair, nappes blanches, fauteuils ocre et, au bar, les rouges portugais Cartuxa.\n\nSur la carte : le naco na pedra, la morue à l’algarveiro, le poulpe, les grillades à partager.\n\nLa carte est en ligne, on vous y attend.\n🔗 "+SITE+"\n\nDites-nous en commentaire : vous êtes plutôt viande sur la pierre, ou morue ?\n\n"+HASHTAGS,
+S("Une table portugaise au Perreux","La carte est en ligne","Bienvenue","facade")),
+I("i2",1,"Mardi","Story","Ce soir, votre table ? (le petit quiz)","18h – 19h30 (ou dès 12h)","Ajoutez un quiz à 3 réponses avec l’autocollant « Quiz ». Le lendemain : « Hier, c’est le naco qui a eu le plus de voix ! »",
+"Ce soir, votre table ?\n\n1. Naco na pedra, 29 €\n2. Poulpe à l’algarveiro, 28 €\n3. Morue à bras, 29 €\n\nIl n’y a pas de mauvaise réponse. Les trois sont sur la carte — on vous laisse le choix, à table.\n\nLa carte : "+SITE,
+S("Ce soir, votre table ?","Naco na pedra · Poulpe · Morue à bras","Le quiz du jour","facade")),
+I("i3",1,"Mercredi","Petite vidéo","Vous connaissez le naco na pedra ?","18h30 – 19h30","Filmez l’enseigne 3 s, la salle 3 s, le bar et ses Cartuxa 3 s, puis un naco qui arrive à table. Téléphone debout.",
+"Vous connaissez le naco na pedra ?\n\nC’est le plat qui a donné son nom à la maison : la viande rôtie sur la pierre, servie avec frites et salade — 29 €.\n\nAu Perreux-sur-Marne, O Naco ouvre une table portugaise simple et généreuse : une salle chaleureuse, un bar où s’alignent les Cartuxa, et une carte qui va du naco à la morue, du poulpe à l’algarveiro aux viandes à partager.\n\nLa carte est en ligne. On vous attend.\n🔗 "+SITE+"\n\n"+HT_NACO,
+S("Vous connaissez le naco na pedra ?","Naco na pedra · 29 €","Sur pierre chaude","salle")),
+I("i4",1,"Jeudi","Publication","Naco na pedra, 29 €","12h ou 18h – 19h","Juste après, une story avec un sondage : « Naco na pedra, ce soir ? » — Oui, on vient / On note pour le week-end.",
+"Naco na pedra, 29 €.\n\nC’est le plat qui a donné son nom à la maison : la viande cuite sur la pierre, servie avec frites et salade, pour une personne.\n\nAutour de lui, la carte se déplie : picanha (30 €, ou 56 € pour deux), côte de bœuf 400 g flambée (30 €), ou la Tomahawk 1,2 kg à partager (90 €, 2 à 3 personnes).\n\nUne faim de pierre, au Perreux-sur-Marne.\nLa carte complète est ici : "+SITE+"\nEnvie d’une table ? Envoyez-nous un message.\n\n"+HT_NACO,
+S("Naco na pedra","29 € · frites, salade","Sur pierre chaude","salle")),
+I("i5",1,"Vendredi","Story","On partage, ce week-end ?","18h – 19h","Sur l’image du bar, un sondage : « On ouvre une bouteille ce week-end ? » — Oui / On réserve d’abord.",
+"La salle est prête pour le week-end.\n\nPour 2 ou 3 :\n· Entrée à partager, 50 €\n· Picanha, 56 € (2 pers.)\n· Tomahawk 1,2 kg, 90 € (2 à 3 pers.)\n\nVoir la carte et préparer votre table : "+SITE+"\nEnvoyez-nous un message pour réserver.",
+S("On partage, ce week-end ?","Picanha 56 € (2 pers.) · Tomahawk 90 €","Spécial week-end","bar")),
+I("i6",1,"Samedi","Petite vidéo","Ce week-end, on partage","11h – 12h15","Story sondage : « Ce week-end, on vient à combien ? » — À deux / À trois (ou plus).",
+"Ce week-end, on partage.\n\nÀ O Naco, certaines tables se commandent pour deux ou trois :\n· l’entrée à partager, 50 €\n· la picanha pour 2 personnes, 56 € (frites, salade, haricots noirs et riz)\n· la côte de bœuf Tomahawk flambée, 1,2 kg, 90 € (frites, salade et riz)\n\nAutour, la salle est déjà prête : nappes blanches, fauteuils ocre, et au bar les rouges portugais Cartuxa.\n\nEnvies de table ? La carte est ici : "+SITE+"\nÉcrivez-nous en message privé pour une réservation, ou passez nous voir au Perreux-sur-Marne.\n\n"+HASHTAGS+" #Picanha #Tomahawk",
+S("Ce week-end, on partage","Entrée à partager · 50 €","Pour 2 ou 3","bar")),
+I("i7",1,"Dimanche","Story","Une story toute simple, la salle","10h30 – 12h","Une seule photo de la salle suffit. Ajoutez le lien vers le site avec l’autocollant « Lien ».",
+"Bon dimanche !\nCe midi et ce soir, la salle vous attend au Perreux-sur-Marne.\nLa carte : "+SITE,
+S("Bon dimanche","12h00–15h00 · 19h00–23h30","Ce midi & ce soir","salle")),
+I("i8",2,"Lundi","Story","Viande ou poisson, la prochaine fois ?","18h – 19h","Un sondage à deux réponses : Viande / Poisson. Vos habitués répondent en un tap.",
+"Viande ou poisson, la prochaine fois ?\n\nLa carte : "+SITE,
+S("Viande ou poisson, la prochaine fois ?","Votez en un tap","Sondage","salle")),
+I("i9",2,"Mardi","Publication","L’Algarve, au Perreux","18h – 19h15","Le soir même, en story : « Ce soir, vous seriez plutôt… » — Poulpe à l’algarveiro / Morue à bras.",
+"L’Algarve, au Perreux.\n\nLe poulpe à l’algarveiro, 28 € — pommes grillées à l’ail, haricots verts.\nLa morue, comme on l’aime au Portugal : à l’algarveiro, à narcisa ou à bras, 29 €.\n\nPour commencer, une salade de poulpe (21 €), une crevette à l’ail (18 €) ou un assortiment de rissóis (10 €).\n\nLa carte est à retrouver ici : "+SITE+"\nSi vous venez de Nogent, de Fontenay-sous-Bois ou de Bry, vous n’êtes qu’à deux pas.\n\n"+HT_MER,
+S("L’Algarve, au Perreux","Poulpe à l’algarveiro · 28 €","Saveurs de la mer","salle")),
+I("i10",2,"Mercredi","Petite vidéo","Poulpe, morue, crevette à l’ail","18h30 – 19h30","Terminez par une story : « Pour commencer, vous prenez quoi ? » — Crevette à l’ail / Rissóis assortiment.",
+"Poulpe, morue, crevette à l’ail.\n\nLa carte d’O Naco raconte aussi le Portugal des côtes :\n· la salade de poulpe, 21 €\n· le poulpe à l’algarveiro, 28 € — pommes grillées à l’ail, haricots verts\n· la morue, à l’algarveiro, à narcisa ou à bras, 29 €\n· et pour commencer, la crevette à l’ail (18 €) ou un assortiment de rissóis (10 €).\n\nUne table portugaise, au Perreux-sur-Marne — entre Nogent, Fontenay-sous-Bois et Bry.\n\nDécouvrir la carte : "+SITE+"\n\n"+HT_MER,
+S("Poulpe, morue, crevette à l’ail","Morue à l’algarveiro, à narcisa ou à bras · 29 €","Cuisine portugaise","bar")),
+I("i11",2,"Jeudi","Story","Les entrées","12h","Un sondage : Rissóis / Chorizo grillé. Simple et gourmand.",
+"Pour commencer, vous prenez quoi ?\n· Rissóis assortiment, 10 €\n· Chorizo grillé, 11 €\n· Crevette à l’ail, 18 €\n\nLa carte : "+SITE,
+S("Pour commencer ?","Rissóis 10 € · Chorizo grillé 11 € · Crevette à l’ail 18 €","Les entrées","salle")),
+I("i12",2,"Vendredi","Publication","Une invitation aux voisins","17h30 – 19h","Indiquez le lieu « Le Perreux-sur-Marne » au moment de publier : les voisins vous trouvent plus facilement.",
+"Voisins du Perreux, de Nogent, de Fontenay et de Bry : une table portugaise vous attend, à deux pas.\nCe soir, on vous accueille jusqu’à 02h00.\n\nLa carte : "+SITE+"\n\n"+HASHTAGS,
+S("Voisins, à deux pas","Le Perreux · Nogent · Fontenay · Bry","Ouvert jusqu'à 02h","facade")),
+I("i13",2,"Samedi","Story","Rediffuser la petite vidéo 2","11h et 18h","Ouvrez la petite vidéo du samedi précédent, touchez l’avion en papier puis « Ajouter à votre story ».",
+"Ce week-end, on partage.\nLa carte : "+SITE,
+S("Ce week-end, on partage","Picanha · 56 € (2 pers.)","Spécial week-end","bar")),
+I("i14",2,"Dimanche","Story","Un dessert, ou un simple merci","10h30 – 11h30","Gardez vos stories en « à la une » : l’une « La carte », l’autre « Le lieu ».",
+"Merci d’être venus — et à très vite.\nPour finir en douceur : tiramisù maison (9 €), crème brûlée vanille (8 €) ou cheesecake fruits rouges (9 €).",
+S("Merci, et à très vite","Tiramisù maison · 9 €","Douceur du dimanche","salle"))];
+/* ---------------- Assistant avis ---------------- */
+var ATT={
+ doux:[{id:"cafe",text:"un café ou un thé",cond:false,cost:"environ 0,30 € de coût matière",why:"Option légère : un geste simple, très apprécié."},
+  {id:"rissois",text:"un assortiment de rissóis à partager",cond:true,cost:"environ 1,50 à 2,20 € de coût matière",why:"Option duo, la plus rentable : on revient à deux."},
+  {id:"dessert",text:"un dessert maison (crème brûlée vanille ou pudding)",cond:true,cost:"environ 1,50 à 2,20 € de coût matière",why:"Option duo : le dessert maison laisse un souvenir sucré."}],
+ reprise:[{id:"entree",text:"une entrée à partager (rissóis ou chorizo grillé)",cond:true,cost:"environ 2,00 à 3,50 € de coût matière",why:"Une entrée à partager remet de la convivialité dès le début du repas."},
+  {id:"2desserts",text:"deux desserts maison",cond:true,cost:"environ 2,00 à 3,50 € de coût matière",why:"Finir sur une douceur efface le souvenir mitigé."}],
+ rattrapage:[{id:"entree2d",text:"une entrée à partager (rissóis ou chorizo grillé) et deux desserts maison",cond:true,cost:"environ 4,50 à 6,00 € de coût matière, pour une valeur perçue de 25 à 29 €",why:"Un vrai geste, généreux et incarné, qui donne envie de réessayer."},
+  {id:"entreecg",text:"une entrée à partager (rissóis ou chorizo grillé) et un café gourmand",cond:true,cost:"environ 4,50 à 6,00 € de coût matière, pour une valeur perçue de 25 à 29 €",why:"Le café gourmand fait un final complet, très apprécié."}]};
+var TIER_LABEL={doux:"4★ et 5★ — fidélisation douce",reprise:"3★ — reprise de confiance",rattrapage:"1★ et 2★ — rattrapage en privé"};
+var FORBIDDEN=/porto|\bvin\b|vinho|digestif|aperitif|apero|alcool|biere|sangria|champagne|cocktail|liqueur|ginjinha|whisky|rhum|%|code promo|remise|reduction|rabais/;
+var FRICTIONS=[
+ {key:"attente",label:"Attente",phrase:"l’attente",words:["attente","attendu","attendre","attend","long","lent","lenteur","une heure","retard"]},
+ {key:"accueil",label:"Accueil",phrase:"l’accueil",words:["accueil","serveur","serveuse","personnel","desagreable","impoli","pas aimable","ignore","mal recu","antipathique"]},
+ {key:"cuisson",label:"Cuisson",phrase:"la cuisson des plats",words:["cuisson","trop cuit","pas assez cuit","pas cuit","saignant","froid","tiede","sec","seche","dur","brule","caoutchouc"]},
+ {key:"prix",label:"Prix",phrase:"le rapport qualité-prix",words:["cher","chere","prix","addition","tarif","hors de prix"]},
+ {key:"bruit",label:"Bruit",phrase:"le bruit en salle",words:["bruit","bruyant","sonore","musique trop","on ne s'entend","on ne s’entend"]}];
+var POS=["delicieux","delicieuse","excellent","super","parfait","top","genial","savoureux","chaleureux","sympa","copieux","genereux","magnifique","recommande","regal","adore","tendre","incroyable","bravo","merci","tres bon","tres bonne","fabuleux","souriant","aimable","bon moment","reviendrons","reviendrai"];
+var NEG=["decu","decevant","mauvais","nul","horrible","inadmissible","dommage","bof","moyen","pas terrible","jamais plus","honteux","arnaque","degoutant"];
+var DISH_KEYS=[["naco","le naco na pedra"],["picanha","la picanha"],["tomahawk","la Tomahawk"],["poulpe","le poulpe"],["morue","la morue"],["rissois","les rissóis",1],["chorizo","le chorizo grillé"],["crevette","la crevette à l’ail"],["francesina","la francesina"],["coquelet","le coquelet"],["daurade","la daurade"],["tiramisu","le tiramisù maison"],["creme brulee","la crème brûlée vanille"],["cheesecake","le cheesecake fruits rouges"],["pudding","le pudding"],["brookie","le brookie"],["cafe gourmand","le café gourmand"],["faux-filet","le faux-filet"],["cote de boeuf","la côte de bœuf"],["ribs","les ribs de porc",1],["rodilhao","le rodilhão"],["gesier","le gésier"],["camembert","le camembert rôti"],["panapizza","la panapizza"],["tartare","le tartare de saumon & avocat"],["brochette","la brochette"],["steak","le steak à la portugaise"],["saumon","le saumon"]];
+function analyse(text){var t=norm(text);
+  var pos=POS.filter(function(w){return t.indexOf(w)>=0;}).length,neg=NEG.filter(function(w){return t.indexOf(w)>=0;}).length;
+  var fr=FRICTIONS.filter(function(f){return f.words.some(function(w){return t.indexOf(norm(w))>=0;});});
+  var dk=null;for(var i=0;i<DISH_KEYS.length;i++){if(t.indexOf(DISH_KEYS[i][0])>=0){dk={label:DISH_KEYS[i][1],pl:!!DISH_KEYS[i][2]};break;}}
+  var welcome=/(accueil|serveur|serveuse|equipe|personnel|patron)/.test(t)&&/(chaleureux|sympa|souriant|aimable|adorable|genial|top|super|parfait)/.test(t);
+  return {pos:pos,neg:neg,frictions:fr,dish:dk,welcome:welcome};}
+function joinFr(a){return a.length<=1?a.join(""):a.slice(0,-1).join(", ")+" et "+a[a.length-1];}
+function makeReply(o){
+  var stars=o.stars,ig=o.platform==="insta",a=o.a,att=o.att,phone=o.phone,attnOn=o.attnOn,name=o.name.trim();
+  var hello=name?"Bonjour "+name+",":"Bonjour,";
+  var sign=ig?"Obrigado 🙏\nL’équipe O Naco":"Obrigado,\nL’équipe O Naco";
+  var contact=ig?(phone?"écrivez-nous ici en message privé, ou appelez-nous au "+phone:"écrivez-nous ici en message privé")
+    :(phone?"écrivez-nous en message privé sur Instagram ("+HANDLE+") ou appelez-nous au "+phone:"écrivez-nous en message privé sur Instagram ("+HANDLE+")");
+  var gift=att.text+(att.cond?", dès 2 plats commandés":"");
+  var fr=joinFr(a.frictions.map(function(f){return f.phrase;}));
+  var plu=a.dish?a.dish.label+" vous "+(a.dish.pl?"aient":"ait")+" autant plu":"";
+  var pluInd=a.dish?a.dish.label+" vous "+(a.dish.pl?"ont":"a")+" autant plu":"";
+  var p,q;
+  if(stars>=4){
+    p=[hello,""];
+    p.push(stars===5?"Un immense merci pour ce très beau message"+(pluInd?", et quel plaisir de savoir que "+pluInd:"")+" !":"Merci beaucoup pour votre message"+(plu?", et ravis que "+plu:"")+".");
+    if(a.welcome)p.push("Vos mots sur l’accueil vont droit au cœur de toute l’équipe : nous les leur transmettons.");
+    if(stars===4&&fr)p.push("Merci aussi de nous avoir signalé "+fr+" : c’est noté, on y veille.");
+    else if(stars===4)p.push("Et s’il y a un petit détail qui vous a manqué, dites-le-nous : on y veille.");
+    p.push("C’est exactement l’esprit que nous aimons partager au Perreux : une table portugaise simple et généreuse.");
+    p.push("");
+    if(attnOn)p.push("La prochaine fois, montrez-nous simplement ce message : nous aurons le plaisir de vous offrir "+gift+", juste pour le bonheur de vous revoir.");
+    p.push("Votre table vous attend chez O Naco — à très bientôt !");
+    p.push("",sign);
+    return {pub:p.join("\n"),priv:"",why:["Remercier précisément ce qui a plu montre que l’avis a vraiment été lu : le client se sent reconnu.",
+      stars===4?"La petite remarque est accueillie sans se justifier : cela inspire confiance aux futurs clients.":"Une réponse chaleureuse et personnelle donne envie aux lecteurs de vivre la même chose.",
+      attnOn?"L’attention est offerte pour le plaisir de revoir le client, jamais en échange d’une note. "+att.why:"Sans attention : l’invitation à revenir suffit à garder le lien."]};
+  }
+  if(stars===3){
+    p=[hello,"","Merci d’avoir pris le temps de nous écrire, cela nous aide vraiment."];
+    p.push(fr?"Vous avez raison de nous parler de "+fr+" : nous l’avons noté et nous en avons parlé en équipe.":"Nous sentons que tout n’a pas été parfait, et nous l’entendons : nous en avons parlé en équipe.");
+    if(plu)p.push("Nous sommes heureux, malgré tout, que "+plu+".");
+    p.push("");
+    p.push(attnOn?"La prochaine fois, réservez en nous précisant votre passage ("+(ig?"ici en message privé":"en message sur "+HANDLE)+(phone?" ou au "+phone:"")+") : nous aurons à cœur de vous accueillir avec une petite attention de la maison."
+      :"La prochaine fois, réservez en nous précisant votre passage : nous aurons à cœur de vous accueillir comme il se doit.");
+    p.push("Nous serions vraiment heureux de vous retrouver chez O Naco pour vous montrer le meilleur de notre table.");
+    p.push("",sign);
+    q=[hello,"","Merci encore pour votre retour, nous l’avons partagé avec toute l’équipe."];
+    if(attnOn)q.push("Pour votre prochaine visite, nous serons heureux de vous offrir "+gift+". Donnez simplement votre nom en réservant.");
+    q.push("Au plaisir de vous accueillir à nouveau chez O Naco, cette fois avec tout ce que nous aimons partager.","","L’équipe O Naco");
+    return {pub:p.join("\n"),priv:q.join("\n"),why:["Reconnaître le point précis, calmement et sans se justifier, désamorce la frustration.",
+      "L’attention reste discrète (au moment de la réservation) : rien de promis en public, donc pas d’avis opportunistes.",
+      attnOn?att.why:"Sans attention : l’invitation à revenir montre que la maison tient à ce client."]};
+  }
+  var pub;
+  if(o.aggressive){pub=[hello,"Nous avons bien lu votre message. Pour en parler calmement, "+contact+".","Notre porte reste ouverte : nous serions heureux de vous accueillir à nouveau chez O Naco.","L’équipe O Naco"].join("\n");}
+  else{p=[hello,"","Merci d’avoir pris le temps de nous écrire. Nous sommes sincèrement désolés que votre visite n’ait pas été à la hauteur"+(fr?", notamment pour "+fr:"")+". Ce n’est pas l’expérience que nous souhaitons offrir."];
+    p.push("Nous aimerions en parler avec vous directement : "+contact+".");
+    p.push("","Nous espérons sincèrement avoir l’occasion de vous accueillir à nouveau chez O Naco, et de vous faire découvrir notre table sous son meilleur jour.","",sign);pub=p.join("\n");}
+  q=[hello,"","Merci d’avoir accepté d’échanger avec nous, et encore toutes nos excuses"+(fr?" pour "+fr:" pour votre dernière visite")+". Nous avons partagé vos remarques avec toute l’équipe."];
+  if(attnOn)q.push("","Pour vous accueillir à nouveau dans de meilleures conditions, nous serions heureux de vous offrir "+gift+", lors de votre prochaine visite (valable 60 jours, à votre nom, idéalement un midi en semaine). Il suffit de nous donner votre nom en réservant.","C’est simplement notre façon de vous dire merci, sans aucune contrepartie.");
+  q.push("","Au plaisir de vous revoir très bientôt chez O Naco.","","Obrigado,\nL’équipe O Naco");
+  return {pub:pub,priv:q.join("\n"),why:["En public : calme, empathie et zéro justification. Les futurs clients voient une maison sereine, qui écoute.",
+    "Aucune offre annoncée en public : on évite les opportunistes et on n’achète jamais le silence.",
+    attnOn?"En privé : un vrai geste, nominatif et valable 60 jours, sans jamais demander de modifier l’avis. "+att.why:"En privé : l’invitation à revenir, sans geste, reste sincère."]};
+}
+/* =============== ONGLET MON SITE =============== */
+var cat="Entrées";
+function renderHours(){$("hoursBox").innerHTML=site.hours.map(function(h,i){return '<div><label class="f" for="h'+i+'">🕒 '+esc(h.day)+'</label><input class="t" id="h'+i+'" data-h="'+i+'" value="'+esc(h.text)+'"></div>';}).join("");}
+function renderCats(){$("catBar").innerHTML=CATS.map(function(c){var n=site.dishes.filter(function(x){return x.cat===c;}).length;return '<button class="chip'+(c===cat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+" ("+n+")</button>";}).join("");$("addDish").textContent="➕ Ajouter un plat ("+cat+")";}
+function renderDishes(){
+  $("dishList").innerHTML=site.dishes.filter(function(x){return x.cat===cat;}).map(function(x){
+    return '<div class="dish'+(x.on?"":" off")+'" data-id="'+esc(x.id)+'">'+
+    '<input class="t n" data-f="name" value="'+esc(x.name)+'" aria-label="Nom du plat">'+
+    '<input class="t p" data-f="price" value="'+esc(x.price)+'" placeholder="Prix" aria-label="Prix">'+
+    '<input class="t a" data-f="note" value="'+esc(x.note)+'" placeholder="Accompagnement (facultatif)" aria-label="Accompagnement">'+
+    '<label class="sw"><input type="checkbox" data-f="on"'+(x.on?" checked":"")+'><i></i><span>'+(x.on?"Visible":"Caché")+'</span></label>'+
+    (x.added?'<button class="btn" data-del="1">🗑️ Retirer</button>':"")+"</div>";}).join("");
+}
+function renderPreview(){
+  var menu=CATS.map(function(c){var items=site.dishes.filter(function(x){return x.cat===c&&x.on&&x.name.trim();});if(!items.length)return "";
+    return "<div><h4>"+esc(c)+"</h4>"+items.map(function(x){return '<div class="mi"><div class="l"><span>'+esc(x.name)+'</span><span class="d"></span><b>'+esc(x.price)+"</b></div>"+(x.note.trim()?"<small>"+esc(x.note)+"</small>":"")+"</div>";}).join("")+"</div>";}).join("");
+  $("preview").innerHTML='<div class="prev"><div class="hd"><div class="logo" style="font-size:24px">O NACO<small>RESTAURANT</small></div></div>'+
+    (site.banner.trim()?'<div class="bn">'+esc(site.banner)+"</div>":"")+'<div class="hero" role="img" aria-label="La façade d’O Naco"></div>'+
+    '<div class="menu">'+menu+'</div><div class="infos"><div><div class="serif" style="font-size:18px;margin-bottom:6px">Horaires</div>'+
+    site.hours.map(function(h){return '<div class="hr"><b>'+esc(h.day)+"</b><span>"+esc(h.text)+"</span></div>";}).join("")+
+    '</div><div><div class="serif" style="font-size:18px;margin-bottom:6px">Contact</div><div>📍 '+esc(site.address.trim()||"Adresse : à compléter")+"</div><div>📞 "+esc(site.phone.trim()||"Téléphone : à compléter")+"</div><div>📷 "+HANDLE+"</div>"+
+    (site.google.trim()?"<div>⭐ Lien d’avis Google ajouté</div>":"")+"</div></div></div>";
+}
+function syncInsta(){var u=site.insta||INSTA;Array.prototype.forEach.call(document.querySelectorAll(".js-insta"),function(a){a.href=u;});}
+function fillFields(){["address","phone","banner","insta","google"].forEach(function(k){var el=document.querySelector('[data-k="'+k+'"]');if(el)el.value=site[k];});}
+function renderSiteAll(){fillFields();renderHours();renderCats();renderDishes();renderPreview();syncInsta();}
+document.addEventListener("input",function(e){
+  var t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.k){site[t.dataset.k]=t.value;saveSite();renderPreview();syncInsta();if(t.dataset.k==="google"||t.dataset.k==="insta")renderQrs();if(t.dataset.k==="phone")renderReply();return;}
+  if(t.dataset.h!==undefined){site.hours[+t.dataset.h].text=t.value;saveSite();renderPreview();return;}
+  var row=t.closest&&t.closest(".dish");
+  if(row&&t.dataset.f&&t.dataset.f!=="on"){var d=site.dishes.filter(function(x){return x.id===row.dataset.id;})[0];if(d){d[t.dataset.f]=t.value;saveSite();renderPreview();}}
+});
+document.addEventListener("change",function(e){
+  var t=e.target,row=t.closest&&t.closest(".dish");
+  if(row&&t.dataset.f==="on"){var d=site.dishes.filter(function(x){return x.id===row.dataset.id;})[0];if(d){d.on=t.checked;saveSite();row.classList.toggle("off",!d.on);row.querySelector(".sw span").textContent=d.on?"Visible":"Caché";renderPreview();}}
+});
+$("catBar").addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;renderCats();renderDishes();});
+$("dishList").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;var id=b.closest(".dish").dataset.id;site.dishes=site.dishes.filter(function(x){return x.id!==id;});saveSite();renderCats();renderDishes();renderPreview();});
+$("addDish").addEventListener("click",function(){var id="n"+Date.now();site.dishes.push({id:id,cat:cat,name:"Nouveau plat",price:"",note:"",on:true,added:true});saveSite();renderCats();renderDishes();renderPreview();
+  var el=document.querySelector('.dish[data-id="'+id+'"] .n');if(el){el.focus();el.select();}});
+$("resetAll").addEventListener("click",function(){if(confirm("Revenir à la carte et aux infos d’origine ?")){site=defaultSite();saveSite();renderSiteAll();renderQrs();renderReply();say("Tout est revenu comme au départ ✓");}});
+$("dlSite").addEventListener("click",function(){var blob=new Blob([buildSite(site)],{type:"text/html"});var u=URL.createObjectURL(blob);downloadUrl("index.html",u);setTimeout(function(){URL.revokeObjectURL(u);},60000);say("Votre site est prêt ✓");});
+$("copyRecap").addEventListener("click",function(){copy(buildRecap(site),"Récap copié ✓ — collez-le dans un message");});
+
+/* =============== ONGLET STORY =============== */
+var story=clone(TPLS[0].f),tpl="plat",customImg=null,hist=load("onaco-stories-v1",[]);
+var imgs={};PHOTOS.forEach(function(p){var im=new Image();im.onload=function(){if(story.photo===p.key)draw();};im.src=p.src;imgs[p.key]=im;});
+function getImg(k){if(k==="perso")return customImg;var im=imgs[k];return im&&im.complete&&im.naturalWidth>0?im:null;}
+function draw(){drawStory($("story"),getImg(story.photo),story.title,story.subtitle,story.badge);}
+function renderTpl(){$("tplBar").innerHTML=TPLS.map(function(t){return '<button class="chip'+(t.id===tpl?" on":"")+'" data-tpl="'+t.id+'">'+esc(t.label)+"</button>";}).join("");}
+function renderPhotos(){$("photoBar").innerHTML=PHOTOS.map(function(p){return '<button class="ph'+(story.photo===p.key?" on":"")+'" data-ph="'+p.key+'"><img src="'+p.src+'" alt="'+esc(p.label)+'"><div>'+esc(p.label)+"</div></button>";}).join("");
+  $("uplLabel").classList.toggle("on",story.photo==="perso");$("uplLabel").firstChild.nodeValue=story.photo==="perso"?"📱 Ma photo est choisie — en changer":"📱 Importer ma photo (téléphone ou ordinateur)";}
+function renderBadges(){$("badgeBar").innerHTML=BADGES.map(function(b){return '<button class="chip sm'+(story.badge===b?" on":"")+'" data-badge="'+esc(b)+'">'+esc(b)+"</button>";}).join("");}
+function renderDishSelect(){$("s-dish").innerHTML='<option value="">Choisir un plat</option>'+site.dishes.filter(function(x){return x.on&&x.name.trim();}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name+" · "+x.price)+"</option>";}).join("");}
+function fillStory(){$("s-title").value=story.title;$("s-subtitle").value=story.subtitle;$("s-badge").value=story.badge;}
+function renderStoryAll(){renderTpl();renderPhotos();renderBadges();renderDishSelect();fillStory();draw();renderHist();$("pngBox").classList.add("hide");}
+function caption(){var L=[story.title];if(story.subtitle.trim())L.push(story.subtitle);L.push("","La carte : "+SITE,HANDLE+" · Le Perreux-sur-Marne","",HASHTAGS);return L.join("\n");}
+$("tplBar").addEventListener("click",function(e){var b=e.target.closest("[data-tpl]");if(!b)return;tpl=b.dataset.tpl;var t=TPLS.filter(function(x){return x.id===tpl;})[0],f=clone(t.f);
+  if(tpl==="nouveau"){var n=site.dishes.filter(function(x){return x.added&&x.name.trim();})[0];f.subtitle=n?n.name+(n.price?" · "+n.price:""):"";}
+  if(story.photo==="perso")f.photo="perso";story=f;renderStoryAll();});
+$("photoBar").addEventListener("click",function(e){var b=e.target.closest("[data-ph]");if(!b)return;story.photo=b.dataset.ph;renderPhotos();draw();});
+$("badgeBar").addEventListener("click",function(e){var b=e.target.closest("[data-badge]");if(!b)return;story.badge=b.dataset.badge;$("s-badge").value=story.badge;renderBadges();draw();});
+["title","subtitle","badge"].forEach(function(k){$("s-"+k).addEventListener("input",function(e){story[k]=e.target.value;if(k==="badge")renderBadges();draw();});});
+$("s-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x){story.subtitle=x.name+" · "+x.price;$("s-subtitle").value=story.subtitle;draw();}e.target.value="";});
+$("fileIn").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){customImg=im;story.photo="perso";renderPhotos();draw();say("Photo ajoutée ✓");};im.src=String(r.result);};r.readAsDataURL(f);e.target.value="";});
+function keepStory(){var c=$("story"),thumb="";try{var t=document.createElement("canvas");t.width=135;t.height=240;t.getContext("2d").drawImage(c,0,0,135,240);thumb=t.toDataURL("image/jpeg",0.7);}catch(e){}
+  var rec={title:story.title,subtitle:story.subtitle,badge:story.badge,photo:story.photo,id:String(Date.now()),date:new Date().toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}),thumb:thumb};
+  hist=[rec].concat(hist).slice(0,12);save("onaco-stories-v1",hist);renderHist();}
+function renderHist(){$("histBlk").classList.toggle("hide",!hist.length);$("hist").innerHTML=hist.map(function(h){return '<div class="c" data-hid="'+h.id+'">'+(h.thumb?'<img src="'+h.thumb+'" alt="'+esc(h.title)+'" data-reuse="1">':"")+'<div class="tt">'+esc(h.title)+'</div><div class="dt">'+esc(h.date)+'</div><button class="btn" data-rm="1" style="padding:6px 10px;font-size:13px">Retirer</button></div>';}).join("");}
+$("hist").addEventListener("click",function(e){var c=e.target.closest("[data-hid]");if(!c)return;var h=hist.filter(function(x){return x.id===c.dataset.hid;})[0];if(!h)return;
+  if(e.target.dataset.rm){hist=hist.filter(function(x){return x.id!==h.id;});save("onaco-stories-v1",hist);renderHist();return;}
+  if(e.target.dataset.reuse){story={title:h.title,subtitle:h.subtitle,badge:h.badge,photo:(h.photo==="perso"&&!customImg)?"salle":h.photo};fillStory();renderPhotos();renderBadges();draw();window.scrollTo({top:0,behavior:"smooth"});say("Story reprise ✓");}});
+$("dlStory").addEventListener("click",function(){var c=$("story");try{var url=c.toDataURL("image/png");$("pngImg").src=url;$("pngBox").classList.remove("hide");
+  if(c.toBlob){c.toBlob(function(b){if(b){var u=URL.createObjectURL(b);downloadUrl("story-onaco.png",u);setTimeout(function(){URL.revokeObjectURL(u);},60000);}else downloadUrl("story-onaco.png",url);},"image/png");}else downloadUrl("story-onaco.png",url);
+  keepStory();say("Story prête ✓ (gardée dans l’historique)");}catch(err){say("Cette photo ne peut pas être enregistrée : importez-la depuis votre téléphone.");}});
+$("copyCaption").addEventListener("click",function(){copy(caption(),"Légende copiée ✓");});
+/* =============== ONGLET IDÉES =============== */
+var done=load("onaco-done-v1",{});
+function renderIdeas(){
+  var n=IDEAS.filter(function(i){return done[i.id];}).length;
+  $("calTitle").textContent="Mon calendrier de 2 semaines — "+n+" / "+IDEAS.length+" publiés";$("calBar").style.width=(n/IDEAS.length*100)+"%";
+  $("calBox").innerHTML=[1,2].map(function(w){return '<div class="wk">'+(w===1?"Semaine 1 — On fait connaissance":"Semaine 2 — On fait découvrir la carte")+'</div><div class="grid2">'+
+    IDEAS.filter(function(i){return i.week===w;}).map(function(i){var ic=i.kind==="Publication"?"🖼️ ":i.kind==="Story"?"⏱️ ":"🎬 ";
+      return '<div class="idea'+(done[i.id]?" done":"")+'" data-iid="'+i.id+'"><div class="row"><span class="pill n">'+i.day+'</span><span class="pill t">'+ic+i.kind+'</span><span class="tip">vers '+esc(i.when)+'</span></div>'+
+      '<div class="serif" style="font-size:18px;font-weight:700">'+esc(i.title)+'</div><div class="txt">'+esc(i.text)+'</div><div class="tip">💡 '+esc(i.tip)+'</div>'+
+      '<div class="row"><button class="btn" data-act="copy">📋 Copier le texte</button><button class="btn" data-act="story">📸 Transformer en Story</button>'+
+      '<label class="sw"><input type="checkbox" data-act="done"'+(done[i.id]?" checked":"")+'><i></i><span>'+(done[i.id]?"Publié ✓":"Pas encore publié")+"</span></label></div></div>";}).join("")+"</div>";}).join("");
+}
+$("calBox").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var i=IDEAS.filter(function(x){return x.id===b.closest("[data-iid]").dataset.iid;})[0];
+  if(b.dataset.act==="copy")copy(i.text,"Texte copié ✓");
+  if(b.dataset.act==="story"){story=clone(i.story);tpl="libre";showTab("story");renderStoryAll();say("La Story est pré-remplie ✓");}});
+$("calBox").addEventListener("change",function(e){if(e.target.dataset.act!=="done")return;var id=e.target.closest("[data-iid]").dataset.iid;done[id]=e.target.checked;save("onaco-done-v1",done);renderIdeas();});
+
+/* =============== ONGLET AVIS =============== */
+var GB=[
+ ["gb1","Ouvrir business.google.com et vérifier que la fiche « O Naco » est bien à votre nom (sinon, la revendiquer)"],
+ ["gb2","Vérifier le nom exact « O Naco » et la catégorie « Restaurant portugais »"],
+ ["gb3","Ajouter l’adresse et le téléphone, dès qu’ils sont confirmés"],
+ ["gb4","Recopier les horaires (bouton « Copier mes horaires pour Google » ci-dessous)"],
+ ["gb5","Ajouter le lien du site : "+SITE],
+ ["gb6","Ajouter les 3 photos (façade, salle, bar), puis des photos de plats prises sur place"],
+ ["gb7","Ajouter le lien Instagram : "+INSTA],
+ ["gb8","Toucher « Demander des avis », copier le lien et le coller dans le cadre des QR codes"],
+ ["gb9","Imprimer le QR code « Avis Google » et le poser au comptoir"],
+ ["gb10","Répondre à chaque nouvel avis avec l’assistant ci-dessous"]];
+var gbDone=load("onaco-gb-v1",{});
+function renderGb(){$("gbList").innerHTML=GB.map(function(g){return '<label><input type="checkbox" data-gb="'+g[0]+'"'+(gbDone[g[0]]?" checked":"")+'><span class="'+(gbDone[g[0]]?"dn":"")+'">'+esc(g[1])+"</span></label>";}).join("");}
+$("gbList").addEventListener("change",function(e){var k=e.target.dataset.gb;if(!k)return;gbDone[k]=e.target.checked;save("onaco-gb-v1",gbDone);renderGb();});
+$("copyHours").addEventListener("click",function(){copy("Horaires O Naco\n"+site.hours.map(function(h){return h.day+" : "+h.text;}).join("\n"),"Horaires copiés ✓");});
+function qrList(){return [
+  {k:"g",title:"⭐ Avis Google",url:site.google.trim(),label:"Votre avis compte",sub:"Scannez pour nous laisser un avis Google",file:"qr-avis-google-onaco.png"},
+  {k:"i",title:"📷 Instagram",url:(site.insta||INSTA).trim(),label:"Suivez-nous",sub:HANDLE,file:"qr-instagram-onaco.png"},
+  {k:"s",title:"🌐 La carte & le site",url:SITE,label:"Notre carte",sub:"Scannez pour voir la carte",file:"qr-site-onaco.png"}];}
+function renderQrs(){var box=$("qrBox");box.innerHTML=qrList().map(function(q){return '<div class="qr" data-q="'+q.k+'"><div class="serif" style="font-size:18px;font-weight:700">'+q.title+"</div>"+
+  (q.url?'<canvas width="600" height="600"></canvas>':'<div class="ph0">Collez votre lien d’avis Google juste au-dessus : le QR code apparaît tout seul.</div>')+
+  '<div class="u">'+esc(q.url)+'</div><button class="btn pri" data-qdl="1"'+(q.url?"":" disabled")+'>⬇️ Télécharger (PNG)</button></div>';}).join("");
+  qrList().forEach(function(q){if(!q.url)return;var c=box.querySelector('[data-q="'+q.k+'"] canvas'),m=makeQr(q.url);if(c&&m)paintQr(c.getContext("2d"),m,0,0,600);});}
+$("qrBox").addEventListener("click",function(e){var b=e.target.closest("[data-qdl]");if(!b||b.disabled)return;var k=b.closest("[data-q]").dataset.q,q=qrList().filter(function(x){return x.k===k;})[0];
+  var c=qrPoster(q.url,q.label,q.sub);if(!c){say("Ce lien est trop long pour un QR code.");return;}
+  try{downloadUrl(q.file,c.toDataURL("image/png"));say("QR code téléchargé ✓");}catch(err){say("Téléchargement impossible ici.");}});
+
+var rv={stars:5,platform:"google"};
+var attSel=Object.assign({doux:"rissois",reprise:"entree",rattrapage:"entree2d"},load("onaco-attsel-v1",{}));
+var attPerso=Object.assign({doux:"",reprise:"",rattrapage:""},load("onaco-attperso-v1",{}));
+function tierOf(s){return s>=4?"doux":s===3?"reprise":"rattrapage";}
+function persoBad(t){return FORBIDDEN.test(norm(attPerso[t]));}
+function attFor(t){if(attSel[t]==="perso"&&attPerso[t].trim()&&!persoBad(t))return {id:"perso",text:attPerso[t].trim(),cond:false,cost:"à estimer par vous (gardez-le léger)",why:"Votre attention personnelle, incarnée par la maison."};
+  return ATT[t].filter(function(x){return x.id===attSel[t];})[0]||ATT[t][0];}
+function attOptions(t){return ATT[t].map(function(x){return '<option value="'+x.id+'"'+(attSel[t]===x.id?" selected":"")+">"+esc(x.text.charAt(0).toUpperCase()+x.text.slice(1)+(x.cond?" (dès 2 plats)":""))+"</option>";}).join("")+'<option value="perso"'+(attSel[t]==="perso"?" selected":"")+">Mon attention personnelle</option>";}
+function saveAtt(){save("onaco-attsel-v1",attSel);save("onaco-attperso-v1",attPerso);}
+function renderBars(){$("starBar").innerHTML=[1,2,3,4,5].map(function(s){return '<button class="chip'+(rv.stars===s?" on":"")+'" data-star="'+s+'">'+s+"★</button>";}).join("");
+  $("platBar").innerHTML='<button class="chip'+(rv.platform==="google"?" on":"")+'" data-plat="google">Google</button><button class="chip'+(rv.platform==="insta"?" on":"")+'" data-plat="insta">Instagram</button>';}
+function renderAttSettings(){$("attSettings").innerHTML=["doux","reprise","rattrapage"].map(function(t){var a=attFor(t);
+  return '<div class="box" style="background:#fff;border:1px solid var(--line)"><div class="serif" style="font-size:17px;font-weight:700;margin-bottom:8px">'+TIER_LABEL[t]+'</div><select class="t" data-ats="'+t+'">'+attOptions(t)+"</select>"+
+  (attSel[t]==="perso"?'<input class="t" style="margin-top:8px" data-atp="'+t+'" value="'+esc(attPerso[t])+'" placeholder="Mon attention (ex. un café ou un thé)">':"")+
+  '<div class="err" data-bad="'+t+'"'+(attSel[t]==="perso"&&persoBad(t)?"":' style="display:none"')+'>Pas d’alcool, de « % » ni de code promo dans une réponse : l’assistant garde l’attention conseillée.</div>'+
+  '<div class="tip" style="margin-top:6px" data-cost="'+t+'">'+esc(a.cost)+"</div>"+(t==="rattrapage"?'<div class="tip">Proposée uniquement en message privé : valable 60 jours, à votre nom, idéalement un midi en semaine.</div>':"")+"</div>";}).join("");}
+$("attSettings").addEventListener("change",function(e){var t=e.target.dataset.ats;if(!t)return;attSel[t]=e.target.value;saveAtt();renderAttSettings();renderReply();});
+$("attSettings").addEventListener("input",function(e){var t=e.target.dataset.atp;if(!t)return;attPerso[t]=e.target.value;saveAtt();
+  document.querySelector('[data-bad="'+t+'"]').style.display=persoBad(t)?"":"none";document.querySelector('[data-cost="'+t+'"]').textContent=attFor(t).cost;renderReply();});
+$("starBar").addEventListener("click",function(e){var b=e.target.closest("[data-star]");if(!b)return;rv.stars=+b.dataset.star;renderBars();renderReply();});
+$("platBar").addEventListener("click",function(e){var b=e.target.closest("[data-plat]");if(!b)return;rv.platform=b.dataset.plat;renderBars();renderReply();});
+["r-text","r-name"].forEach(function(id){$(id).addEventListener("input",function(){renderReply();});});
+["r-aggr","r-attn"].forEach(function(id){$(id).addEventListener("change",function(){renderReply();});});
+$("r-att").addEventListener("change",function(e){attSel[tierOf(rv.stars)]=e.target.value;saveAtt();renderAttSettings();renderReply();});
+var lastReply={pub:"",priv:""};
+function renderReply(){
+  var tier=tierOf(rv.stars),attnOn=$("r-attn").checked,a=analyse($("r-text").value);
+  $("aggrBox").classList.toggle("hide",rv.stars>2);
+  $("attSelBox").classList.toggle("hide",!attnOn);
+  $("r-attLabel").textContent="Attention pour "+TIER_LABEL[tier];$("r-att").innerHTML=attOptions(tier);
+  var att=attFor(tier);
+  var r=makeReply({stars:rv.stars,platform:rv.platform,name:$("r-name").value,aggressive:rv.stars<=2&&$("r-aggr").checked,attnOn:attnOn,att:att,phone:site.phone.trim(),a:a});
+  lastReply=r;
+  var tone=a.pos-a.neg-a.frictions.length;
+  var toneLabel=rv.stars>=4?(a.frictions.length?"Positif, avec une petite remarque":"Positif"):rv.stars===3?"Mitigé":tone>0?"Négatif sur la note, quelques mots positifs":"Négatif";
+  $("anaBox").innerHTML='<div style="font-size:14px;margin-bottom:6px">Ton : '+toneLabel+"</div>"+
+    (a.dish?'<span class="tag ok">👍 Plat cité : '+esc(a.dish.label)+"</span>":"")+(a.welcome?'<span class="tag ok">👍 Accueil apprécié</span>':"")+
+    (a.pos?'<span class="tag ok">'+a.pos+" mot(s) positif(s)</span>":"")+a.frictions.map(function(f){return '<span class="tag w">⚠️ '+f.label+"</span>";}).join("");
+  var h='<div style="font-weight:700;margin-bottom:6px">'+(rv.stars<=2?"(A) Réponse publique — sans aucune offre":"Réponse publique, prête à copier")+'</div><div class="out pub">'+esc(r.pub)+'</div><div class="row" style="margin:8px 0 14px"><button class="btn pri" id="cpPub">📋 Copier la réponse</button></div>';
+  if(r.priv)h+='<div style="font-weight:700;margin-bottom:6px">'+(rv.stars<=2?"(B) Message privé de rattrapage — à envoyer une fois le contact pris":"Message privé (à la réservation)")+'</div><div class="out priv">'+esc(r.priv)+'</div><div class="row" style="margin:8px 0 14px"><button class="btn" id="cpPriv">📋 Copier le message privé</button></div>';
+  h+='<div class="box why"><b>💡 Pourquoi cette réponse marche</b>'+r.why.map(function(w){return "<div>• "+esc(w)+"</div>";}).join("")+(attnOn?"<div>• Coût de l’attention : "+esc(att.cost)+".</div>":"")+"</div>";
+  $("replyBox").innerHTML=h;
+}
+$("replyBox").addEventListener("click",function(e){if(e.target.id==="cpPub")copy(lastReply.pub,"Réponse copiée ✓");if(e.target.id==="cpPriv")copy(lastReply.priv,"Message privé copié ✓");});
+
+/* =============== Onglets =============== */
+function showTab(t){Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.dataset.tab===t);});
+  Array.prototype.forEach.call(document.querySelectorAll(".pane"),function(p){p.classList.toggle("hide",p.id!=="p-"+t);});
+  if(t==="story"){renderDishSelect();draw();}if(t==="avis"){renderQrs();renderReply();}
+  try{window.history.replaceState(null,"","#"+t);}catch(e){}window.scrollTo(0,0);}
+document.querySelector("nav.tabs").addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);});
+$("fallbackClose").addEventListener("click",function(){$("fallback").classList.remove("on");});
+
+renderSiteAll();renderStoryAll();renderIdeas();renderGb();renderQrs();renderBars();renderAttSettings();renderReply();
+var h0=(location.hash||"").replace("#","");if(["site","story","idees","avis"].indexOf(h0)>=0)showTab(h0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
