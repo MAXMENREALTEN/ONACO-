@@ -94,7 +94,10 @@ ul.rules{margin:10px 0 0;padding-left:20px}ul.rules li{margin-bottom:6px}
 #toast.on{opacity:1}
 #fallback{display:none}#fallback.on{display:block}
 .hide{display:none!important}
-@media (max-width:640px){nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tab{padding:8px 6px;font-size:13px}nav.tabs{padding:6px 0}}
+@media (max-width:640px){nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tab{padding:8px 6px;font-size:13px}nav.tabs{padding:6px 0}}
+canvas#postCanvas{width:100%;max-width:420px;height:auto;border-radius:14px;display:block;margin:0 auto 12px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#postText{min-height:260px;font-size:15px}
+.checks .tag{display:block;margin:4px 0;padding:6px 10px;border-radius:10px;font-weight:600}
 footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
@@ -107,6 +110,7 @@ footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <button class="tab on" data-tab="site">🏠 Mon site</button>
   <button class="tab" data-tab="story">📸 Créer une Story</button>
   <button class="tab" data-tab="idees">🗓️ Mes idées &amp; Calendrier</button>
+  <button class="tab" data-tab="posts">📣 Posts réseaux</button>
   <button class="tab" data-tab="avis">⭐ Fiche Google &amp; Avis</button>
 </div></nav>
 <main class="wrap">
@@ -174,6 +178,42 @@ footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <li><b>Rapprochez-vous</b><span>L’assiette doit presque remplir l’écran.</span></li>
     <li><b>Téléphone debout, à deux mains</b><span>Chaque plan dure 3 à 5 secondes ; calez les coudes pour rester stable.</span></li>
     <li><b>Une musique simple</b><span>Choisissez-la dans la liste d’Instagram ; gardez le son de salle seulement pour un joli détail.</span></li>
+  </ol></details></section>
+</div>
+
+<!-- ============ POSTS RÉSEAUX ============ -->
+<div id="p-posts" class="pane hide">
+<section class="blk"><h2>1. Pour quel réseau ?</h2><p class="cap">Le format de l’image et le texte s’adaptent tout seuls : Instagram, Facebook, LinkedIn ou post sur votre fiche Google.</p>
+  <div class="row" id="netBar"></div>
+  <label class="f" style="margin-top:14px">Type de post</label><div class="row" id="ptplBar"></div>
+</section>
+<div class="grid2">
+<section class="blk"><h2>2. Photo et textes</h2>
+  <div class="photos" id="postPhotos"></div>
+  <label class="chip upl" id="pUplLabel">📱 Importer ma photo<input type="file" accept="image/*" id="pFileIn" class="hide"></label>
+  <div style="margin-bottom:10px"><label class="f" for="p-title">Titre sur l’image</label><input class="t" id="p-title"></div>
+  <div style="margin-bottom:10px"><label class="f" for="p-subtitle">Sous-titre / Prix</label><input class="t" id="p-subtitle"></div>
+  <div style="margin-bottom:10px"><label class="f" for="p-dish">…ou choisir un plat</label><select class="t" id="p-dish"></select></div>
+  <div style="margin-bottom:10px"><label class="f" for="p-badge">Badge</label><input class="t" id="p-badge" placeholder="Ex. Ce midi"></div>
+  <div style="margin-bottom:10px"><label class="f" for="p-body">Votre message (le texte du post)</label><textarea class="t" id="p-body" placeholder="Racontez le plat, l’ambiance, l’événement…"></textarea></div>
+  <label class="sw"><input type="checkbox" id="p-cta" checked><i></i>Ajouter l’invitation à réserver + lien de la carte</label>
+</section>
+<section class="blk"><h2>3. Votre post</h2>
+  <div class="tip" id="postFmt" style="text-align:center;margin-bottom:8px"></div>
+  <canvas id="postCanvas" width="1080" height="1350"></canvas>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="postDl">⬇️ Télécharger l’image (PNG)</button><a class="lnk navy" id="postOpen" href="#" target="_blank" rel="noopener">↗ Ouvrir</a></div>
+  <div id="postPngBox" class="hide" style="text-align:center;font-size:13px;color:var(--muted);margin-top:10px">Sur téléphone : si rien ne s’est enregistré, appuyez longuement sur l’image puis « Enregistrer ».<img id="postPng" alt="Votre post prêt" style="width:140px;display:block;margin:8px auto 0;border-radius:8px"></div>
+  <label class="f" for="postText" style="margin-top:14px">Texte prêt à coller (modifiable)</label><textarea class="t" id="postText"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="postCopy">📋 Copier le texte</button><button class="btn" id="postCopyTags"># Copier les hashtags</button><button class="btn" id="postRegen">🔄 Régénérer</button><button class="btn" id="postPack">📦 Copier les 4 réseaux d’un coup</button></div>
+  <div class="checks" id="postChecks" style="margin-top:10px"></div>
+</section>
+</div>
+<section class="blk hide" id="postHistBlk"><h2>Mes posts préparés</h2><p class="cap">Touchez l’image pour reprendre un post.</p><div class="hist" id="postHist"></div></section>
+<section class="blk"><details><summary>Publier en 3 gestes</summary>
+  <ol class="steps">
+    <li><b>Téléchargez l’image et copiez le texte</b><span>Les deux boutons ci-dessus. Sur téléphone, l’image arrive dans vos Photos.</span></li>
+    <li><b>Ouvrez le réseau et créez une publication</b><span>Instagram : « + » puis « Publication ». Facebook / LinkedIn : « Créer un post ». Google : fiche O Naco puis « Ajouter une mise à jour ».</span></li>
+    <li><b>Choisissez l’image, collez le texte, publiez</b><span>Meilleurs moments : 11h30–12h ou 18h–19h30. Répondez aux commentaires dans la journée.</span></li>
   </ol></details></section>
 </div>
 
@@ -594,7 +634,7 @@ $("copyRecap").addEventListener("click",function(){copy(buildRecap(site),"Récap
 
 /* =============== ONGLET STORY =============== */
 var story=clone(TPLS[0].f),tpl="plat",customImg=null,hist=load("onaco-stories-v1",[]);
-var imgs={};PHOTOS.forEach(function(p){var im=new Image();im.onload=function(){if(story.photo===p.key)draw();};im.src=p.src;imgs[p.key]=im;});
+var imgs={};PHOTOS.forEach(function(p){var im=new Image();im.onload=function(){if(story.photo===p.key)draw();if(typeof post!=="undefined"&&post.photo===p.key&&$("postCanvas"))drawPostNow();};im.src=p.src;imgs[p.key]=im;});
 function getImg(k){if(k==="perso")return customImg;var im=imgs[k];return im&&im.complete&&im.naturalWidth>0?im:null;}
 function draw(){drawStory($("story"),getImg(story.photo),story.title,story.subtitle,story.badge);}
 function renderTpl(){$("tplBar").innerHTML=TPLS.map(function(t){return '<button class="chip'+(t.id===tpl?" on":"")+'" data-tpl="'+t.id+'">'+esc(t.label)+"</button>";}).join("");}
@@ -634,11 +674,12 @@ function renderIdeas(){
     IDEAS.filter(function(i){return i.week===w;}).map(function(i){var ic=i.kind==="Publication"?"🖼️ ":i.kind==="Story"?"⏱️ ":"🎬 ";
       return '<div class="idea'+(done[i.id]?" done":"")+'" data-iid="'+i.id+'"><div class="row"><span class="pill n">'+i.day+'</span><span class="pill t">'+ic+i.kind+'</span><span class="tip">vers '+esc(i.when)+'</span></div>'+
       '<div class="serif" style="font-size:18px;font-weight:700">'+esc(i.title)+'</div><div class="txt">'+esc(i.text)+'</div><div class="tip">💡 '+esc(i.tip)+'</div>'+
-      '<div class="row"><button class="btn" data-act="copy">📋 Copier le texte</button><button class="btn" data-act="story">📸 Transformer en Story</button>'+
+      '<div class="row"><button class="btn" data-act="copy">📋 Copier le texte</button><button class="btn" data-act="story">📸 Transformer en Story</button>'+(i.kind==="Publication"?'<button class="btn" data-act="post">📣 En faire un post</button>':'')+''+
       '<label class="sw"><input type="checkbox" data-act="done"'+(done[i.id]?" checked":"")+'><i></i><span>'+(done[i.id]?"Publié ✓":"Pas encore publié")+"</span></label></div></div>";}).join("")+"</div>";}).join("");
 }
 $("calBox").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var i=IDEAS.filter(function(x){return x.id===b.closest("[data-iid]").dataset.iid;})[0];
   if(b.dataset.act==="copy")copy(i.text,"Texte copié ✓");
+  if(b.dataset.act==="post"){ideaToPost(i);return;}
   if(b.dataset.act==="story"){story=clone(i.story);tpl="libre";showTab("story");renderStoryAll();say("La Story est pré-remplie ✓");}});
 $("calBox").addEventListener("change",function(e){if(e.target.dataset.act!=="done")return;var id=e.target.closest("[data-iid]").dataset.iid;done[id]=e.target.checked;save("onaco-done-v1",done);renderIdeas();});
 
@@ -653,7 +694,12 @@ var GB=[
  ["gb7","Ajouter le lien Instagram : "+INSTA],
  ["gb8","Toucher « Demander des avis », copier le lien et le coller dans le cadre des QR codes"],
  ["gb9","Imprimer le QR code « Avis Google » et le poser au comptoir"],
- ["gb10","Répondre à chaque nouvel avis avec l’assistant ci-dessous"]];
+ ["gb10","Répondre à chaque nouvel avis avec l’assistant ci-dessous (idéalement sous 48 h)"],
+ ["gb11","Ajouter la carte complète avec les prix sur la fiche (rubrique « Menu »)"],
+ ["gb12","Indiquer les options végétariennes et les allergènes sur demande"],
+ ["gb13","Écrire une description avec 5 mots-clés : restaurant portugais, Le Perreux-sur-Marne, grillades, morue, poulpe"],
+ ["gb14","Publier un post Google chaque semaine (onglet « 📣 Posts réseaux » → Post Google)"],
+ ["gb15","En fin de repas, proposer aux clients contents de scanner le QR code (sans rien offrir en échange)"]];
 var gbDone=load("onaco-gb-v1",{});
 function renderGb(){$("gbList").innerHTML=GB.map(function(g){return '<label><input type="checkbox" data-gb="'+g[0]+'"'+(gbDone[g[0]]?" checked":"")+'><span class="'+(gbDone[g[0]]?"dn":"")+'">'+esc(g[1])+"</span></label>";}).join("");}
 $("gbList").addEventListener("change",function(e){var k=e.target.dataset.gb;if(!k)return;gbDone[k]=e.target.checked;save("onaco-gb-v1",gbDone);renderGb();});
@@ -715,17 +761,143 @@ function renderReply(){
 }
 $("replyBox").addEventListener("click",function(e){if(e.target.id==="cpPub")copy(lastReply.pub,"Réponse copiée ✓");if(e.target.id==="cpPriv")copy(lastReply.priv,"Message privé copié ✓");});
 
+/* =============== ONGLET POSTS RÉSEAUX =============== */
+var NETS=[
+ {id:"ig",label:"Instagram",icon:"📷",W:1080,H:1350,fmt:"1080×1350 (portrait 4:5)",url:INSTA,max:2200,open:"Ouvrir Instagram"},
+ {id:"fb",label:"Facebook",icon:"👍",W:1200,H:630,fmt:"1200×630 (paysage)",url:"https://www.facebook.com/",max:5000,open:"Ouvrir Facebook"},
+ {id:"li",label:"LinkedIn",icon:"💼",W:1200,H:627,fmt:"1200×627 (paysage)",url:"https://www.linkedin.com/feed/",max:3000,open:"Ouvrir LinkedIn"},
+ {id:"gg",label:"Post Google",icon:"⭐",W:1200,H:900,fmt:"1200×900 (4:3, fiche Google)",url:"https://business.google.com/",max:1500,open:"Ouvrir ma fiche Google"}];
+var HT={
+ ig:HASHTAGS,
+ fb:"#ONaco #CuisinePortugaise #LePerreuxSurMarne",
+ li:"#Restauration #CuisinePortugaise #LePerreuxSurMarne #ValDeMarne #DejeunerDAffaires",
+ gg:""};
+var PTPLS=[
+ {id:"signature",label:"Plat signature",f:{title:"Naco na pedra",subtitle:"Sur pierre chaude · 29 €",badge:"La signature",photo:"salle"},
+  body:"Notre plat signature : le naco na pedra. La viande arrive sur la pierre brûlante et vous la saisissez à table, à votre goût, avec frites et salade.",tags:"#NacoNaPedra"},
+ {id:"mer",label:"Morue & poulpe",f:{title:"L’Algarve, au Perreux",subtitle:"Poulpe ou morue à l’algarveiro · 28–29 €",badge:"Côté mer",photo:"salle"},
+  body:"Poulpe à l’algarveiro, morue à bras, morue à narcisa : les grands classiques portugais, préparés comme là-bas, avec pommes grillées à l’ail et haricots verts.",tags:"#Morue #Poulpe #Bacalhau"},
+ {id:"partage",label:"À partager",f:{title:"Ce week-end, on partage",subtitle:"Tomahawk flambée 1,2 kg · 90 € (2 à 3 pers.)",badge:"Pour 2 ou 3",photo:"bar"},
+  body:"La côte de bœuf Tomahawk de 1,2 kg, flambée en salle, avec frites, salade et riz. À partager à deux ou trois, en famille ou entre amis.",tags:"#Tomahawk #Picanha"},
+ {id:"nouveau",label:"Nouveauté carte",f:{title:"Nouveau sur la carte",subtitle:"",badge:"Nouveauté",photo:"salle"},
+  body:"Du nouveau sur la carte d’O Naco : venez le goûter en avant-première et dites-nous ce que vous en pensez.",tags:""},
+ {id:"ambiance",label:"Ambiance & salle",f:{title:"Une table pour ce soir ?",subtitle:"Le Perreux-sur-Marne · dès 19h00",badge:"Ce soir",photo:"facade"},
+  body:"Nappes blanches, lumière douce et cuisine portugaise généreuse : la salle d’O Naco vous attend pour un dîner entre amis, en famille ou en amoureux.",tags:""},
+ {id:"merci",label:"Merci pour vos avis",f:{title:"Obrigado !",subtitle:"Merci pour tous vos mots",badge:"Merci",photo:"facade"},
+  body:"Merci à toutes celles et ceux qui prennent le temps de partager leur passage chez O Naco. Chaque mot compte pour toute l’équipe.",tags:""},
+ {id:"horaires",label:"Nos horaires",f:{title:"On vous attend",subtitle:"",badge:"Horaires",photo:"facade"},
+  body:"",tags:""},
+ {id:"libre",label:"Post libre",f:{title:"Un petit mot de la maison",subtitle:"",badge:"",photo:"facade"},body:"",tags:""}];
+var ALCO=["vin","vins","porto","champagne","cocktail","cocktails","biere","bieres","sangria","apero","aperitif","digestif","alcool","whisky","rhum","vodka","dom perignon","cartuxa","verre de","grands crus","trinquer","ginjinha","vinho"];
+var post=load("onaco-post-v1",null)||{net:"ig",tpl:"signature",title:PTPLS[0].f.title,subtitle:PTPLS[0].f.subtitle,badge:PTPLS[0].f.badge,photo:PTPLS[0].f.photo,body:PTPLS[0].body,tags:PTPLS[0].tags,cta:true};
+var postEdited=false,postHist=load("onaco-posts-v1",[]),postImg=null;
+function netOf(id){return NETS.filter(function(n){return n.id===id;})[0]||NETS[0];}
+function ptplOf(id){return PTPLS.filter(function(t){return t.id===id;})[0]||PTPLS[PTPLS.length-1];}
+function savePost(){save("onaco-post-v1",post);}
+function hoursText(){return site.hours.map(function(h){return h.day+" : "+h.text;}).join("\n");}
+function drawPost(c,img,W,H,title,subtitle,badge){
+  c.width=W;c.height=H;var ctx=c.getContext("2d"),u=Math.min(W,H)/1080,land=W>H;
+  ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+  if(img&&img.naturalWidth>0){var s=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);}
+  var g=ctx.createLinearGradient(0,0,0,H*0.3);g.addColorStop(0,"rgba(27,42,61,0.85)");g.addColorStop(1,"rgba(27,42,61,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H*0.3);
+  g=ctx.createLinearGradient(0,H*0.35,0,H);g.addColorStop(0,"rgba(27,42,61,0)");g.addColorStop(0.45,"rgba(27,42,61,0.8)");g.addColorStop(1,"rgba(27,42,61,0.97)");ctx.fillStyle=g;ctx.fillRect(0,H*0.35,W,H*0.65);
+  ctx.textBaseline="alphabetic";ctx.fillStyle=CREAM;ctx.font="900 "+Math.round(80*u)+"px "+SERIF;spaced(ctx,"O NACO",W/2,Math.round(120*u),Math.round(24*u));
+  ctx.font="600 "+Math.round(26*u)+"px "+SANS;ctx.fillStyle=TERRA;var tw=spaced(ctx,"RESTAURANT PORTUGAIS",W/2,Math.round(170*u),Math.round(10*u));
+  ctx.fillRect(W/2-tw/2-80*u,Math.round(160*u),60*u,3);ctx.fillRect(W/2+tw/2+20*u,Math.round(160*u),60*u,3);
+  var tf=Math.round((land?96:100)*u),sf=Math.round(50*u),maxW=W-(land?160:120)*u;
+  ctx.font="700 "+tf+"px "+SERIF;var tl=wrap(ctx,title||" ",maxW).slice(0,land?2:3);
+  ctx.font="italic "+sf+"px "+SERIF;var sl=String(subtitle||"").trim()?wrap(ctx,subtitle,maxW).slice(0,land?1:2):[];
+  var bottom=H-Math.round(150*u),blockH=tl.length*(tf+12)+(sl.length?22*u+sl.length*(sf+12):0),y=bottom-blockH;
+  if(String(badge||"").trim()){ctx.font="700 "+Math.round(34*u)+"px "+SANS;var b=String(badge).trim().toUpperCase(),bw=ctx.measureText(b).width+64*u,bh=66*u,by=y-bh-24*u;
+    ctx.fillStyle=TERRA;rr(ctx,(W-bw)/2,by,bw,bh,bh/2);ctx.fill();ctx.fillStyle="#FFFFFF";ctx.textAlign="center";ctx.fillText(b,W/2,by+bh*0.68);}
+  ctx.textAlign="center";ctx.fillStyle=CREAM;ctx.font="700 "+tf+"px "+SERIF;
+  tl.forEach(function(l){y+=tf;ctx.fillText(l,W/2,y);y+=12;});
+  if(sl.length){y+=22*u;ctx.font="italic "+sf+"px "+SERIF;ctx.fillStyle="#F3C9A2";sl.forEach(function(l){y+=sf;ctx.fillText(l,W/2,y);y+=12;});}
+  ctx.fillStyle=TERRA;ctx.fillRect(W/2-50*u,H-Math.round(118*u),100*u,4);
+  ctx.fillStyle=CREAM;ctx.font="700 "+Math.round(40*u)+"px "+SANS;ctx.fillText(HANDLE,W/2,H-Math.round(64*u));
+  ctx.font="400 "+Math.round(28*u)+"px "+SANS;ctx.fillStyle="rgba(250,246,240,0.85)";ctx.fillText(SITE_SHORT+"  ·  Le Perreux-sur-Marne",W/2,H-Math.round(24*u));
+}
+function postPhoto(){if(post.photo==="perso")return postImg;var im=imgs[post.photo];return im&&im.complete&&im.naturalWidth>0?im:null;}
+function drawPostNow(){var n=netOf(post.net);drawPost($("postCanvas"),postPhoto(),n.W,n.H,post.title,post.subtitle,post.badge);$("postFmt").textContent=n.icon+" "+n.label+" · "+n.fmt;}
+function hasAlcohol(t){var x=" "+norm(t).replace(/[^a-z0-9]+/g," ")+" ";return ALCO.filter(function(w){return x.indexOf(" "+w+" ")>=0;});}
+function buildCaption(netId){
+  var n=netOf(netId),t=ptplOf(post.tpl),body=String(post.body||"").trim(),L=[],tags=(HT[netId]+" "+(netId==="ig"||netId==="fb"?(post.tags||""):"")).trim();
+  if(post.tpl==="horaires"&&!body)body="Nos horaires :\n"+hoursText();
+  if(post.tpl==="merci"&&site.google&&netId!=="gg")body+="\n\nVous êtes passé(e) récemment ? Votre avis nous aide beaucoup : "+site.google;
+  var head=post.title+(post.subtitle.trim()?" — "+post.subtitle:"");
+  if(netId==="ig"){L.push(head,"",body);if(post.cta)L.push("","📍 Le Perreux-sur-Marne · La carte : lien en bio","Réservez votre table en message privé ou par téléphone.");}
+  else if(netId==="fb"){L.push(head,"",body);if(post.cta)L.push("","📍 O Naco · Le Perreux-sur-Marne","👉 La carte et nos horaires : "+SITE);}
+  else if(netId==="li"){L.push(head,"","Chez O Naco, restaurant portugais au Perreux-sur-Marne (94), on cuisine comme à la maison.","",body);if(post.cta)L.push("","Déjeuner d’équipe, repas client ou table entre collègues : nous vous accueillons du mardi au dimanche.","La carte : "+SITE);}
+  else{L.push(head,"",body);if(post.cta)L.push("","La carte : "+SITE,"Bouton conseillé sur Google : « Réserver » ou « En savoir plus ».");}
+  var txt=L.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+  if(hasAlcohol(post.title+" "+post.subtitle+" "+body).length)txt+="\n\nL’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
+  if(tags)txt+="\n\n"+tags;
+  return txt;
+}
+function checks(txt){var w=[],n=netOf(post.net),a=hasAlcohol(txt.replace("L’abus d’alcool est dangereux pour la santé, à consommer avec modération.",""));
+  if(a.length)w.push(["w","Loi Évin : mot(s) lié(s) à l’alcool détecté(s) (« "+a.join(", ")+" »). Restez sur une information objective, sans incitation ; la mention sanitaire est ajoutée automatiquement."]);
+  if(/\d\s?%|code promo|r[ée]duction|-\s?\d+\s?€/i.test(txt))w.push(["w","Évitez les remises en % ou les codes promo : préférez une attention de la maison (image haut de gamme)."]);
+  if(/avis[^.\n]{0,60}(offert|gratuit|cadeau|remise|contre)|(offert|gratuit|cadeau)[^.\n]{0,60}avis|5\s?(★|étoiles)/i.test(txt))w.push(["w","DGCCRF / Google : ne jamais offrir de contrepartie contre un avis ou une note. Retirez ce passage."]);
+  if(txt.length>n.max)w.push(["w","Texte trop long pour "+n.label+" : "+txt.length+" / "+n.max+" caractères."]);
+  var hc=(txt.match(/#[\wÀ-ÿ]+/g)||[]).length;if(post.net==="ig"&&hc>30)w.push(["w","Instagram limite à 30 hashtags ("+hc+")."]);
+  if(post.net==="gg"&&hc)w.push(["w","Les hashtags ne servent à rien sur un post Google : ils seront ignorés."]);
+  if(!w.length)w.push(["ok","Tout est bon : pas d’alcool, pas de remise en %, pas de contrepartie contre un avis."]);
+  w.push(["ok",txt.length+" / "+n.max+" caractères · "+hc+" hashtag"+(hc>1?"s":"")]);
+  return w;}
+function renderPostCaption(force){if(force||!postEdited){$("postText").value=buildCaption(post.net);postEdited=false;}renderChecks();}
+function renderChecks(){$("postChecks").innerHTML=checks($("postText").value).map(function(c){return '<span class="tag '+c[0]+'">'+(c[0]==="ok"?"✓ ":"⚠️ ")+esc(c[1])+"</span>";}).join(" ");}
+function renderPostUI(){
+  $("netBar").innerHTML=NETS.map(function(n){return '<button class="chip'+(n.id===post.net?" on":"")+'" data-net="'+n.id+'">'+n.icon+" "+esc(n.label)+"</button>";}).join("");
+  $("ptplBar").innerHTML=PTPLS.map(function(t){return '<button class="chip sm'+(t.id===post.tpl?" on":"")+'" data-ptpl="'+t.id+'">'+esc(t.label)+"</button>";}).join("");
+  $("postPhotos").innerHTML=PHOTOS.map(function(p){return '<button class="ph'+(post.photo===p.key?" on":"")+'" data-pph="'+p.key+'"><img src="'+p.src+'" alt="'+esc(p.label)+'"><div>'+esc(p.label)+"</div></button>";}).join("");
+  $("pUplLabel").classList.toggle("on",post.photo==="perso");
+  $("p-title").value=post.title;$("p-subtitle").value=post.subtitle;$("p-badge").value=post.badge;$("p-body").value=post.body;$("p-cta").checked=!!post.cta;
+  $("p-dish").innerHTML='<option value="">Choisir un plat de ma carte</option>'+site.dishes.filter(function(x){return x.on&&x.name.trim();}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name+" · "+x.price)+"</option>";}).join("");
+  var n=netOf(post.net);$("postOpen").href=n.url;$("postOpen").textContent="↗ "+n.open;
+  drawPostNow();renderPostCaption(false);renderPostHist();}
+function applyPtpl(id){var t=ptplOf(id),f=clone(t.f);post.tpl=id;post.title=f.title;post.subtitle=f.subtitle;post.badge=f.badge;post.body=t.body;post.tags=t.tags;
+  if(post.photo!=="perso")post.photo=f.photo;
+  if(id==="nouveau"){var nd=site.dishes.filter(function(x){return x.added&&x.name.trim();})[0];if(nd)post.subtitle=nd.name+(nd.price?" · "+nd.price:"");}
+  if(id==="horaires")post.subtitle="Le Perreux-sur-Marne";
+  postEdited=false;savePost();renderPostUI();}
+function postPNG(){var c=$("postCanvas"),n=netOf(post.net),name="post-onaco-"+n.id+".png";try{var url=c.toDataURL("image/png");$("postPng").src=url;$("postPngBox").classList.remove("hide");
+  if(c.toBlob){c.toBlob(function(b){if(b){var u2=URL.createObjectURL(b);downloadUrl(name,u2);setTimeout(function(){URL.revokeObjectURL(u2);},60000);}else downloadUrl(name,url);},"image/png");}else downloadUrl(name,url);keepPost();say("Visuel "+n.label+" prêt ✓");}
+  catch(e){say("Cette photo ne peut pas être enregistrée : importez-la depuis votre téléphone.");}}
+function keepPost(){var c=$("postCanvas"),thumb="";try{var t=document.createElement("canvas"),n=netOf(post.net);t.width=160;t.height=Math.round(160*n.H/n.W);t.getContext("2d").drawImage(c,0,0,t.width,t.height);thumb=t.toDataURL("image/jpeg",0.7);}catch(e){}
+  var rec=clone(post);rec.id=String(Date.now());rec.text=$("postText").value;rec.date=new Date().toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});rec.thumb=thumb;if(rec.photo==="perso")rec.photo="salle";
+  postHist=[rec].concat(postHist).slice(0,12);save("onaco-posts-v1",postHist);renderPostHist();}
+function renderPostHist(){$("postHistBlk").classList.toggle("hide",!postHist.length);$("postHist").innerHTML=postHist.map(function(h){return '<div class="c" data-phid="'+h.id+'">'+(h.thumb?'<img src="'+h.thumb+'" alt="'+esc(h.title)+'" data-reuse="1">':"")+'<div class="tt">'+esc(netOf(h.net).icon+" "+h.title)+'</div><div class="dt">'+esc(h.date)+'</div><button class="btn" data-rm="1" style="padding:6px 10px;font-size:13px">Retirer</button></div>';}).join("");}
+$("netBar").addEventListener("click",function(e){var b=e.target.closest("[data-net]");if(!b)return;post.net=b.dataset.net;postEdited=false;savePost();renderPostUI();});
+$("ptplBar").addEventListener("click",function(e){var b=e.target.closest("[data-ptpl]");if(b)applyPtpl(b.dataset.ptpl);});
+$("postPhotos").addEventListener("click",function(e){var b=e.target.closest("[data-pph]");if(!b)return;post.photo=b.dataset.pph;savePost();renderPostUI();});
+["title","subtitle","badge","body"].forEach(function(k){$("p-"+k).addEventListener("input",function(e){post[k]=e.target.value;savePost();drawPostNow();renderPostCaption(false);});});
+$("p-cta").addEventListener("change",function(e){post.cta=e.target.checked;savePost();renderPostCaption(false);});
+$("p-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x){post.subtitle=x.name+" · "+x.price;$("p-subtitle").value=post.subtitle;savePost();drawPostNow();renderPostCaption(false);}e.target.value="";});
+$("pFileIn").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){postImg=im;post.photo="perso";renderPostUI();say("Photo ajoutée ✓");};im.src=String(r.result);};r.readAsDataURL(f);e.target.value="";});
+$("postText").addEventListener("input",function(){postEdited=true;renderChecks();});
+$("postRegen").addEventListener("click",function(){renderPostCaption(true);say("Texte régénéré ✓");});
+$("postDl").addEventListener("click",postPNG);
+$("postCopy").addEventListener("click",function(){copy($("postText").value,"Texte du post copié ✓");});
+$("postCopyTags").addEventListener("click",function(){var t=($("postText").value.match(/#[\wÀ-ÿ]+/g)||[]).join(" ");if(!t){say("Pas de hashtag pour ce réseau");return;}copy(t,"Hashtags copiés ✓");});
+$("postPack").addEventListener("click",function(){copy(NETS.map(function(n){return "===== "+n.label.toUpperCase()+" ("+n.fmt+") =====\n"+buildCaption(n.id);}).join("\n\n"),"Textes des 4 réseaux copiés ✓");});
+$("postHist").addEventListener("click",function(e){var c=e.target.closest("[data-phid]");if(!c)return;var h=postHist.filter(function(x){return x.id===c.dataset.phid;})[0];if(!h)return;
+  if(e.target.dataset.rm){postHist=postHist.filter(function(x){return x.id!==h.id;});save("onaco-posts-v1",postHist);renderPostHist();return;}
+  if(e.target.dataset.reuse){["net","tpl","title","subtitle","badge","photo","body","tags","cta"].forEach(function(k){post[k]=h[k];});savePost();renderPostUI();$("postText").value=h.text;postEdited=true;renderChecks();window.scrollTo({top:0,behavior:"smooth"});say("Post repris ✓");}});
+function ideaToPost(i){var body=i.text.split("\n").filter(function(l){return !/^\s*#/.test(l)&&l.indexOf(SITE)<0;}).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+  post.tpl="libre";post.title=i.story.title;post.subtitle=i.story.subtitle;post.badge=i.story.badge;post.photo=i.story.photo;post.body=body;post.tags="";postEdited=false;savePost();showTab("posts");renderPostUI();say("Le post est pré-rempli ✓");}
+
 /* =============== Onglets =============== */
 function showTab(t){Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.classList.toggle("on",b.dataset.tab===t);});
   Array.prototype.forEach.call(document.querySelectorAll(".pane"),function(p){p.classList.toggle("hide",p.id!=="p-"+t);});
-  if(t==="story"){renderDishSelect();draw();}if(t==="avis"){renderQrs();renderReply();}
+  if(t==="story"){renderDishSelect();draw();}if(t==="avis"){renderQrs();renderReply();}if(t==="posts"){renderPostUI();}
   try{window.history.replaceState(null,"","#"+t);}catch(e){}window.scrollTo(0,0);}
 document.querySelector("nav.tabs").addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);});
 $("fallbackClose").addEventListener("click",function(){$("fallback").classList.remove("on");});
 
-renderSiteAll();renderStoryAll();renderIdeas();renderGb();renderQrs();renderBars();renderAttSettings();renderReply();
-var h0=(location.hash||"").replace("#","");if(["site","story","idees","avis"].indexOf(h0)>=0)showTab(h0);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+renderSiteAll();renderStoryAll();renderIdeas();renderPostUI();renderGb();renderQrs();renderBars();renderAttSettings();renderReply();
+var h0=(location.hash||"").replace("#","");if(["site","story","idees","posts","avis"].indexOf(h0)>=0)showTab(h0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();drawPostNow();});
 })();
 </script>
 </body>
