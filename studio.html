@@ -129,22 +129,22 @@ footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   </div>
   <div class="grid2" id="hoursBox" style="margin-top:14px"></div>
 </section>
-<section class="blk" id="pdjBlk"><h2>🍽️ Plat du jour (visuel constant partout)</h2><p class="cap">Écrivez le plat du jour une seule fois : le même visuel O Naco (bleu nuit, ruban terre cuite, filet doré) se met à jour sur le site, Instagram, la fiche Google, la Story et le flyer. Laissez vide : le visuel affiche « Le Plat du jour · À découvrir aujourd’hui en salle &amp; sur le site ».</p>
+<section class="blk" id="pdjBlk"><h2>🍽️ Menu du jour · Entrée + Plat + Dessert · 19 €</h2><p class="cap">Écrivez l’entrée, le plat et le dessert du jour une seule fois : le même visuel O Naco (bleu nuit, ruban terre cuite, filet doré) se met à jour sur le site, Instagram, la fiche Google, la Story et le flyer. Une case vide affiche « À découvrir en salle ».</p>
   <div class="grid2">
     <div>
-      <div style="margin-bottom:10px"><label class="f" for="pdj-name">🍽️ Nom du plat du jour</label><input class="t" id="pdj-name" data-pdj="name" placeholder="Écrivez le plat de ce midi"></div>
-      <div style="margin-bottom:10px"><label class="f" for="pdj-detail">🥔 Accompagnement / détail</label><input class="t" id="pdj-detail" data-pdj="detail" placeholder="Ex. l’accompagnement du jour"></div>
-      <div style="margin-bottom:10px"><label class="f" for="pdj-price">💶 Prix du plat (€)</label><input class="t" id="pdj-price" data-pdj="price" placeholder="Facultatif" inputmode="decimal"></div>
-      <div class="pdjnote"><b>Formule « Menu du jour »</b> (ruban terre cuite) — modifiable ou à vider :
+      <div style="margin-bottom:10px"><label class="f" for="pdj-entree">🥗 Entrée du jour</label><input class="t" id="pdj-entree" data-pdj="entree" placeholder="Ex. Soupe du jour ou rissóis…"></div>
+      <div style="margin-bottom:10px"><label class="f" for="pdj-name">🍽️ Plat du jour</label><input class="t" id="pdj-name" data-pdj="name" placeholder="Ex. le plat de ce midi"></div>
+      <div style="margin-bottom:10px"><label class="f" for="pdj-dessert">🍮 Dessert du jour</label><input class="t" id="pdj-dessert" data-pdj="dessert" placeholder="Ex. le dessert maison du jour"></div>
+      <div class="pdjnote"><b>Formule et prix du menu</b> (ruban terre cuite) — modifiables :
         <div class="grid2" style="margin-top:8px;gap:8px"><div><label class="f" for="pdj-menuLine">Formule</label><input class="t" id="pdj-menuLine" data-pdj="menuLine"></div><div><label class="f" for="pdj-menuPrice">Prix du menu (€)</label><input class="t" id="pdj-menuPrice" data-pdj="menuPrice" inputmode="decimal"></div></div></div>
       <label class="f">📷 Photo</label><div class="photos" id="pdjPhotos"></div>
       <label class="chip upl" id="pdjUplLabel">📱 Importer la photo du plat<input type="file" accept="image/*" id="pdjFileIn" class="hide"></label>
-      <div class="row" style="margin-top:6px"><button class="btn pri" id="pdjApply">✅ Appliquer partout (Site + Insta + Google + Story)</button><button class="btn" id="pdjClear">🧽 Vider le plat du jour</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn pri" id="pdjApply">✅ Appliquer partout (Site + Insta + Google + Story)</button><button class="btn" id="pdjClear">🧽 Vider le menu du jour</button></div>
     </div>
     <div>
       <canvas id="pdjCanvas" width="1080" height="1350"></canvas>
       <div class="row" style="justify-content:center"><button class="btn" data-pdjdl="ig">⬇️ Instagram 1080×1350</button><button class="btn" data-pdjdl="gg">⬇️ Post Google 1200×900</button><button class="btn" data-pdjdl="story">⬇️ Story 1080×1920</button><button class="btn" data-pdjdl="flyer">🖨️ Flyer A5 (impression)</button></div>
-      <p class="cap" style="text-align:center;margin-top:8px">Le flyer A5 garde le même cadre et ajoute un QR code vers le site. Sans plat saisi, il laisse deux lignes à remplir à la main.</p>
+      <p class="cap" style="text-align:center;margin-top:8px">Le flyer A5 garde le même cadre et ajoute un QR code vers le site. Si les trois cases sont vides, il laisse une ligne à remplir à la main pour l’entrée, le plat et le dessert.</p>
     </div>
   </div>
 </section>
@@ -304,7 +304,7 @@ D("s4","Desserts","Gâteau biscuits","9 €"),D("s5","Desserts","Brookie","10 �
 D("s7","Desserts","Café gourmand","15 €"),D("s8","Desserts","Pudding","9 €")];
 var HOURS=[{day:"Lundi",text:"Fermé"},{day:"Mardi – Jeudi",text:"12h00–16h00 / 19h00–23h00"},{day:"Vendredi – Samedi",text:"12h00–16h00 / 19h00–02h00"},{day:"Dimanche",text:"12h00–15h00 / 19h00–23h30"}];
 function clone(o){return JSON.parse(JSON.stringify(o));}
-function defaultSite(){return {address:"",phone:"",banner:"",insta:INSTA,google:"",hours:clone(HOURS),dishes:clone(DISHES),pdj:{name:"",detail:"",price:"",menuLine:"Entrée + Plat + Dessert",menuPrice:"19 €"},pdjPhoto:"salle"};}
+function defaultSite(){return {address:"",phone:"",banner:"",insta:INSTA,google:"",hours:clone(HOURS),dishes:clone(DISHES),pdj:{entree:"",name:"",dessert:"",menuLine:"Entrée + Plat + Dessert",menuPrice:"19 €"},pdjPhoto:"salle"};}
 function load(k,f){try{var s=localStorage.getItem(k);return s?JSON.parse(s):f;}catch(e){return f;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function $(id){return document.getElementById(id);}
@@ -369,7 +369,7 @@ function buildRecap(s){
   if(s.address.trim())L.push("• Adresse : "+s.address.trim());
   if(s.phone.trim())L.push("• Téléphone : "+s.phone.trim());
   if(s.banner.trim())L.push("• Message du moment : « "+s.banner.trim()+" »");
-  if(s.pdj&&s.pdj.name.trim())L.push("• Plat du jour : "+s.pdj.name.trim()+(s.pdj.detail.trim()?" ("+s.pdj.detail.trim()+")":"")+(s.pdj.price.trim()?" — "+pdjEuro(s.pdj.price):""));
+  if(s.pdj)[["entree","Entrée du jour"],["name","Plat du jour"],["dessert","Dessert du jour"]].forEach(function(r){var v=String(s.pdj[r[0]]||"").trim();if(v)L.push("• "+r[1]+" : "+v);});
   if(s.pdj&&(s.pdj.menuLine.trim()||s.pdj.menuPrice.trim()))L.push("• Menu du jour : "+[s.pdj.menuLine.trim(),pdjEuro(s.pdj.menuPrice)].filter(Boolean).join(" · "));
   if(s.insta.trim()!==INSTA)L.push("• Lien Instagram : "+s.insta.trim());
   if(s.google.trim())L.push("• Lien d’avis Google : "+s.google.trim());
@@ -443,17 +443,16 @@ function makeQr(text){
 function paintQr(ctx,mods,x,y,px){var n=mods.length,cell=px/(n+8);ctx.fillStyle="#FFFFFF";ctx.fillRect(x,y,px,px);ctx.fillStyle=NAVY;
   for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(mods[r][c])ctx.fillRect(Math.floor(x+(c+4)*cell),Math.floor(y+(r+4)*cell),Math.ceil(cell),Math.ceil(cell));}
 /* ---------------- Visuel constant Plat du jour (partagé) ---------------- */
-/* ===== O NACO · Visuel constant « Plat du jour » (code partagé site / posts / story / flyer) ===== */
+/* ===== O NACO · Visuel constant « Menu du jour · Entrée + Plat + Dessert » (code partagé site / posts / story / flyer) ===== */
 var PDJ_C={navy:"#1B2A3D",terra:"#C8763E",cream:"#FAF6F0",gold:"#B8935A",paper:"#FFFDF9",soft:"#5B6472"};
 var PDJ_SITE_SHORT="maxmenrealten.github.io/ONACO-",PDJ_HANDLE="@onaco_restaurant",PDJ_TOWN="LE PERREUX-SUR-MARNE";
-var PDJ_DEF={name:"",detail:"",price:"",menuLine:"Entrée + Plat + Dessert",menuPrice:"19 €"};
+var PDJ_DEF={entree:"",name:"",dessert:"",menuLine:"Entrée + Plat + Dessert",menuPrice:"19 €"};
 var PDJ_SERIF="Georgia, 'Times New Roman', serif",PDJ_SANS="'Helvetica Neue', Arial, sans-serif";
 function pdjEuro(p){p=String(p||"").trim();if(!p)return "";if(/€/.test(p))return p;if(/^\d+([.,]\d{1,2})?$/.test(p))return p.replace(".",",")+" €";return p;}
 function pdjData(d){d=d||{};var o={};for(var k in PDJ_DEF)o[k]=(d[k]!==undefined&&d[k]!==null)?String(d[k]):PDJ_DEF[k];
-  var has=!!o.name.trim();
-  return {has:has,title:has?o.name.trim():"Le Plat du jour",
-    detail:has?o.detail.trim():"À découvrir aujourd’hui en salle & sur le site",
-    price:pdjEuro(o.price),menuLine:o.menuLine.trim(),menuPrice:pdjEuro(o.menuPrice),
+  var raw=[["ENTRÉE","Entrée",o.entree.trim()],["PLAT","Plat",o.name.trim()],["DESSERT","Dessert",o.dessert.trim()]],has=raw.some(function(r){return !!r[2];});
+  return {has:has,title:"Le menu du jour",rows:raw.map(function(r){return {k:r[0],label:r[1],v:r[2]||"À découvrir en salle",set:!!r[2]};}),
+    menuLine:o.menuLine.trim(),menuPrice:pdjEuro(o.menuPrice),
     ribbon:(o.menuLine.trim()||pdjEuro(o.menuPrice))?("MENU DU JOUR · "+[o.menuLine.trim(),pdjEuro(o.menuPrice)].filter(Boolean).join(" · ")).toUpperCase():"MENU DU JOUR · CUISINÉ CHAQUE MATIN"};}
 function pdjSpaced(ctx,t,cx,y,sp){var ch=Array.from(t),w=ch.map(function(c){return ctx.measureText(c).width;}),tot=w.reduce(function(a,b){return a+b;},0)+sp*(ch.length-1),x=cx-tot/2;ctx.textAlign="left";ch.forEach(function(c,i){ctx.fillText(c,x,y);x+=w[i]+sp;});return tot;}
 function pdjWrap(ctx,text,maxW){var out=[];String(text).split("\n").forEach(function(p){var line="";p.split(/\s+/).filter(Boolean).forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;});if(line)out.push(line);});return out;}
@@ -486,15 +485,15 @@ function drawPlatDuJour(c,W,H,opts){
   var top=rY+rH+Math.round(36*u),bot=fY-Math.round(36*u),px,py,pw,ph,cx,cw;
   if(land){px=M;py=top;pw=Math.round((W-2*M)*0.56);ph=bot-top;cx=px+pw-Math.round(40*u);cw=W-M-cx;}
   else{px=M;py=top;pw=W-2*M;cx=M+Math.round(30*u);cw=W-2*cx;}
-  /* contenu cartouche (mesure) */
-  var pad=Math.round(38*u),bR=d.price||d.menuPrice?Math.round(82*u):0,innerW=cw-2*pad;
-  var T=pdjFit(ctx,d.title,"700",land?78*u:84*u,PDJ_SERIF,innerW,2,40*u);
-  ctx.font="italic "+Math.round(38*u)+"px "+PDJ_SERIF;var DL=d.detail?pdjWrap(ctx,d.detail,innerW).slice(0,land?3:2):[];
-  var blank=!!opts.blank&&!d.has;
-  var cH=pad+Math.round(34*u)+Math.round(18*u)+(blank?Math.round(2*96*u):T.lines.length*(T.size+10))+(blank?Math.round(70*u):(DL.length?Math.round(14*u)+DL.length*Math.round(48*u):0))+pad;
-  if(land&&bR)cH+=Math.round(bR*2+20*u);
-  var cy=land?Math.round(top+(bot-top-cH)/2):bot-cH;
-  if(!land){ph=Math.max(Math.round(200*u),cy+Math.round(cH*0.38)-py);}
+  /* contenu cartouche (mesure) : Entrée / Plat / Dessert */
+  var pad=Math.round(38*u),bR=d.menuPrice?Math.round(82*u):0,innerW=cw-2*pad,blank=!!opts.blank&&!d.has;
+  var T=pdjFit(ctx,d.title,"700",land?62*u:72*u,PDJ_SERIF,innerW-(bR?bR*0.9:0),1,34*u);
+  var ks=Math.round(21*u),vs0=Math.round((land?36:40)*u),gap=Math.round(22*u);
+  var R=d.rows.map(function(r){if(blank)return {k:r.k,blank:true,lines:[""],size:vs0};var f=pdjFit(ctx,r.v,r.set?"700":"italic",r.set?vs0:Math.round(vs0*0.85),PDJ_SERIF,innerW,2,24*u);return {k:r.k,set:r.set,lines:f.lines,size:f.size};});
+  function rowH(r){return ks+Math.round(12*u)+r.lines.length*(r.size+Math.round(8*u));}
+  var cH=pad+Math.round(52*u)+T.size+Math.round(20*u)+R.reduce(function(a,r){return a+rowH(r);},0)+gap*(R.length-1)+pad;
+  var cy=land?Math.round(top+(bot-top-cH)/2):bot-cH;if(land&&bR)cy=Math.max(cy,top+Math.round(bR*1.35-30*u));
+  if(!land){ph=Math.max(Math.round(200*u),cy+Math.round(Math.min(cH*0.3,140*u))-py);}
   /* photo */
   ctx.save();pdjRR(ctx,px,py,pw,ph,Math.round(10*u));ctx.clip();
   if(img&&img.naturalWidth>0){var s=Math.max(pw/img.naturalWidth,ph/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih);}
@@ -507,19 +506,18 @@ function drawPlatDuJour(c,W,H,opts){
   var tx=cx+cw/2,y=cy+pad+Math.round(26*u);ctx.textAlign="center";
   ctx.fillStyle=C.terra;ctx.font="700 "+Math.round(22*u)+"px "+PDJ_SANS;pdjSpaced(ctx,d.has?"AUJOURD’HUI":"CUISINÉ CHAQUE MATIN",tx,y,Math.round(6*u));ctx.textAlign="center";
   ctx.fillStyle=C.gold;ctx.fillRect(tx-40*u,y+Math.round(14*u),80*u,2*u);y+=Math.round(26*u);
-  ctx.textAlign="center";
-  if(blank){ctx.strokeStyle="#B9AC99";ctx.setLineDash([6*u,8*u]);ctx.lineWidth=2*u;for(var i=0;i<2;i++){y+=Math.round(96*u);ctx.beginPath();ctx.moveTo(tx-innerW/2,y);ctx.lineTo(tx+innerW/2,y);ctx.stroke();}ctx.setLineDash([]);
-    ctx.fillStyle=C.soft;ctx.font="italic "+Math.round(32*u)+"px "+PDJ_SERIF;y+=Math.round(58*u);ctx.fillText("Le plat du jour, écrit à la main chaque matin",tx,y);}
-  else{ctx.fillStyle=C.navy;ctx.font="700 "+T.size+"px "+PDJ_SERIF;T.lines.forEach(function(l){y+=T.size;ctx.fillText(l,tx,y);y+=10;});
-    if(DL.length){y+=Math.round(14*u);ctx.fillStyle=C.soft;ctx.font="italic "+Math.round(38*u)+"px "+PDJ_SERIF;DL.forEach(function(l){y+=Math.round(40*u);ctx.fillText(l,tx,y);y+=Math.round(8*u);});}}
-  /* badge prix */
-  if(bR){var bx=land?cx+cw/2:cx+cw-bR*0.95,by=land?cy+cH-pad-bR:cy-Math.round(bR*0.35);
+  ctx.fillStyle=C.navy;ctx.font="700 "+T.size+"px "+PDJ_SERIF;y+=T.size;ctx.fillText(T.lines[0]||d.title,tx,y);y+=Math.round(20*u);
+  R.forEach(function(r,i){if(i){ctx.fillStyle=C.gold;ctx.fillRect(tx-22*u,y+gap/2-1*u,44*u,2*u);y+=gap;}
+    ctx.fillStyle=C.terra;ctx.font="700 "+ks+"px "+PDJ_SANS;y+=ks;pdjSpaced(ctx,r.k,tx,y,Math.round(5*u));ctx.textAlign="center";y+=Math.round(12*u);
+    if(r.blank){ctx.strokeStyle="#B9AC99";ctx.setLineDash([6*u,8*u]);ctx.lineWidth=2*u;ctx.beginPath();ctx.moveTo(tx-innerW*0.42,y+r.size*0.9);ctx.lineTo(tx+innerW*0.42,y+r.size*0.9);ctx.stroke();ctx.setLineDash([]);y+=r.size+Math.round(8*u);return;}
+    ctx.fillStyle=r.set?C.navy:C.soft;ctx.font=(r.set?"700 ":"italic ")+r.size+"px "+PDJ_SERIF;r.lines.forEach(function(l){y+=r.size;ctx.fillText(l,tx,y);y+=Math.round(8*u);});});
+  /* badge prix du menu (coin du cartouche) */
+  if(bR){var bx=cx+cw-bR*0.95,by=cy-Math.round(bR*0.35);
     ctx.fillStyle=C.terra;ctx.beginPath();ctx.arc(bx,by,bR,0,Math.PI*2);ctx.fill();ctx.strokeStyle=C.gold;ctx.lineWidth=Math.max(2,3*u);ctx.beginPath();ctx.arc(bx,by,bR-8*u,0,Math.PI*2);ctx.stroke();
-    var lab=d.price?"LE PLAT":"LE MENU",val=d.price||d.menuPrice;ctx.fillStyle="#FFFFFF";ctx.textAlign="center";
-    ctx.font="700 "+Math.round(17*u)+"px "+PDJ_SANS;pdjSpaced(ctx,lab,bx,by-Math.round(22*u),Math.round(3*u));ctx.textAlign="center";
+    var val=d.menuPrice;ctx.fillStyle="#FFFFFF";ctx.textAlign="center";
+    ctx.font="700 "+Math.round(17*u)+"px "+PDJ_SANS;pdjSpaced(ctx,"LE MENU",bx,by-Math.round(22*u),Math.round(3*u));ctx.textAlign="center";
     var vs=Math.round(46*u);ctx.font="700 "+vs+"px "+PDJ_SERIF;while(ctx.measureText(val).width>bR*1.6&&vs>18){vs--;ctx.font="700 "+vs+"px "+PDJ_SERIF;}ctx.fillText(val,bx,by+Math.round(28*u));}
   return c;}
-/* Encart HTML identique pour le site (CSS préfixé .pdj-) */
 var PDJ_CSS=".pdj{max-width:1040px;margin:0 auto;padding:44px 18px}.pdj-card{background:#FAF6F0;border:1px solid #E3D9CC;border-radius:10px;overflow:hidden;box-shadow:0 14px 40px rgba(27,42,61,.12);font-family:Georgia,'Times New Roman',serif;color:#1B2A3D}"+
 ".pdj-hd{background:#1B2A3D;color:#FAF6F0;text-align:center;padding:18px 12px 14px;border-bottom:4px solid #B8935A}.pdj-hd b{display:block;font-weight:900;font-size:26px;letter-spacing:.35em}.pdj-hd span{display:inline-block;margin-top:4px;font-family:Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.38em;color:#C8763E}"+
 ".pdj-rb{background:#C8763E;color:#fff;text-align:center;font-family:Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.2em;padding:11px 12px;text-transform:uppercase}"+
@@ -528,15 +526,16 @@ var PDJ_CSS=".pdj{max-width:1040px;margin:0 auto;padding:44px 18px}.pdj-card{bac
 ".pdj-k{font-family:Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:.3em;color:#C8763E}.pdj-ln{width:60px;height:2px;background:#B8935A;margin:10px auto 14px}.pdj-t{font-size:30px;font-weight:700;line-height:1.15;margin:0}.pdj-d{font-style:italic;color:#5B6472;margin:10px 0 0;font-size:17px}"+
 ".pdj-p{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:98px;height:98px;border-radius:50%;background:#C8763E;color:#fff;box-shadow:inset 0 0 0 5px #C8763E,inset 0 0 0 7px #B8935A;margin-top:16px}.pdj-p small{font-family:Arial,sans-serif;font-size:10px;letter-spacing:.2em;font-weight:700}.pdj-p b{font-size:24px}"+
 ".pdj-ft{background:#1B2A3D;color:#FAF6F0;text-align:center;padding:14px;border-top:4px solid #B8935A;font-family:Arial,sans-serif;font-size:14px}.pdj-ft a{color:#F3C9A2;font-weight:700;text-decoration:none}.pdj-ft small{display:block;margin-top:4px;font-size:10px;letter-spacing:.25em;color:rgba(250,246,240,.75)}"+
-"@media(max-width:720px){.pdj-bd{grid-template-columns:1fr;padding:16px}.pdj-ph{min-height:220px}.pdj-ct{margin:-40px 14px 0}}";
+".pdj-rows{list-style:none;margin:12px 0 0;padding:0}.pdj-rows li{padding:9px 0;border-top:1px solid #EFE6D8}.pdj-rows li:first-child{border-top:0}.pdj-rk{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:.28em;color:#C8763E}.pdj-rv{display:block;font-size:20px;font-weight:700;margin-top:3px;line-height:1.25}.pdj-rv.pdj-def{font-weight:400;font-style:italic;color:#5B6472;font-size:17px}@media(max-width:720px){.pdj-bd{grid-template-columns:1fr;padding:16px}.pdj-ph{min-height:220px}.pdj-ct{margin:-40px 14px 0}}";
 function pdjEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function platDuJourHtml(data,photoUrl,siteUrl,instaUrl){var d=pdjData(data),val=d.price||d.menuPrice;
-  var detail=d.has?d.detail:"Cuisiné chaque matin · Demandez la suggestion du jour en salle ou suivez @onaco_restaurant";
-  return '<section class="pdj" id="plat-du-jour" aria-label="Plat du jour"><div class="pdj-card">'+
+function platDuJourHtml(data,photoUrl,siteUrl,instaUrl){var d=pdjData(data),val=d.menuPrice;
+  var rows=d.rows.map(function(r){return '<li><span class="pdj-rk">'+r.k+'</span><span class="pdj-rv'+(r.set?"":" pdj-def")+'">'+pdjEsc(r.v)+'</span></li>';}).join("");
+  return '<section class="pdj" id="plat-du-jour" aria-label="Menu du jour : entrée, plat, dessert"><div class="pdj-card">'+
   '<div class="pdj-hd"><b>O NACO</b><span>PLAT DU JOUR</span></div><div class="pdj-rb">'+pdjEsc(d.ribbon)+'</div>'+
-  '<div class="pdj-bd"><div class="pdj-ph" role="img" aria-label="Photo du plat du jour" style="background-image:url(\''+pdjEsc(photoUrl)+'\')"></div>'+
-  '<div class="pdj-ct"><div class="pdj-k">'+(d.has?"AUJOURD’HUI":"CUISINÉ CHAQUE MATIN")+'</div><div class="pdj-ln"></div><h2 class="pdj-t">'+pdjEsc(d.title)+'</h2>'+(detail?'<p class="pdj-d">'+pdjEsc(detail)+'</p>':"")+
-  (val?'<div class="pdj-p"><small>'+(d.price?"LE PLAT":"LE MENU")+'</small><b>'+pdjEsc(val)+'</b></div>':"")+'</div></div>'+
+  '<div class="pdj-bd"><div class="pdj-ph" role="img" aria-label="Photo du menu du jour" style="background-image:url(\''+pdjEsc(photoUrl)+'\')"></div>'+
+  '<div class="pdj-ct"><div class="pdj-k">'+(d.has?"AUJOURD’HUI":"CUISINÉ CHAQUE MATIN")+'</div><div class="pdj-ln"></div><h2 class="pdj-t">'+pdjEsc(d.title)+'</h2><ul class="pdj-rows">'+rows+'</ul>'+
+  (d.has?"":'<p class="pdj-d">Cuisiné chaque matin, à découvrir en salle &amp; sur @onaco_restaurant</p>')+
+  (val?'<div class="pdj-p"><small>LE MENU</small><b>'+pdjEsc(val)+'</b></div>':"")+'</div></div>'+
   '<div class="pdj-ft"><a href="'+pdjEsc(instaUrl)+'" target="_blank" rel="noopener">@onaco_restaurant</a> · <a href="'+pdjEsc(siteUrl)+'">maxmenrealten.github.io/ONACO-</a><small>LE PERREUX-SUR-MARNE · TOUTE LA CARTE SUR LE SITE</small></div></div></section>';}
 
 /* ---------------- Dessin ---------------- */
@@ -577,7 +576,7 @@ function qrPoster(url,label,sub){var mods=makeQr(url);if(!mods)return null;var c
   ctx.font="400 30px "+SANS;ctx.fillStyle="#5b6472";ctx.fillText("Le Perreux-sur-Marne · "+HANDLE,600,1430);return c;}
 /* ---------------- Données stories / calendrier ---------------- */
 var TPLS=[
- {id:"plat",label:"🍽️ Plat du jour (visuel constant)",f:{title:"",subtitle:"",badge:"",photo:"salle"}},
+ {id:"plat",label:"🍽️ Menu du jour (visuel constant)",f:{title:"",subtitle:"",badge:"",photo:"salle"}},
  {id:"soir",label:"Ce soir chez O Naco",f:{title:"Ce soir, votre table ?",subtitle:"Le Perreux-sur-Marne · dès 19h00",badge:"Ce soir",photo:"facade"}},
  {id:"weekend",label:"Spécial week-end",f:{title:"Ce week-end, on partage",subtitle:"Tomahawk flambée 1,2 kg · 90 € (2 à 3 pers.)",badge:"Ouvert jusqu'à 02h",photo:"bar"}},
  {id:"nouveau",label:"Nouveauté carte",f:{title:"Nouveau sur la carte",subtitle:"",badge:"Nouveauté",photo:"salle"}},
@@ -758,12 +757,13 @@ $("copyRecap").addEventListener("click",function(){copy(buildRecap(site),"Récap
 
 /* =============== ONGLET STORY =============== */
 var story=pdjStory(),tpl="plat",customImg=null,hist=load("onaco-stories-v1",[]);
-function pdjStory(){return {title:site.pdj.name,subtitle:site.pdj.detail,badge:site.pdj.price,photo:site.pdjPhoto};}
-function pdjDataFrom(o){return {name:o.title,detail:o.subtitle,price:o.badge,menuLine:site.pdj.menuLine,menuPrice:site.pdj.menuPrice};}
+function pdjStory(){return {title:site.pdj.entree||"",subtitle:site.pdj.name||"",badge:site.pdj.dessert||"",photo:site.pdjPhoto};}
+function pdjDataFrom(o){return {entree:o.title,name:o.subtitle,dessert:o.badge,menuLine:site.pdj.menuLine,menuPrice:site.pdj.menuPrice};}
 var imgs={};PHOTOS.forEach(function(p){var im=new Image();im.onload=function(){if(story.photo===p.key)draw();if(site.pdjPhoto===p.key&&$("pdjCanvas")&&typeof drawPdjMini==="function")drawPdjMini();if(typeof post!=="undefined"&&post.photo===p.key&&$("postCanvas"))drawPostNow();};im.src=p.src;imgs[p.key]=im;});
 function getImg(k){if(k==="perso")return customImg;var im=imgs[k];return im&&im.complete&&im.naturalWidth>0?im:null;}
 function draw(){if(tpl==="plat"){drawPlatDuJour($("story"),1080,1920,{img:getImg(story.photo),data:pdjDataFrom(story)});return;}drawStory($("story"),getImg(story.photo),story.title,story.subtitle,story.badge);}
-function pdjLabels(pre,on){var L=on?["Nom du plat du jour (vide = « Le Plat du jour »)","Accompagnement / détail","Prix du plat (€)"]:[pre==="s"?"Titre":"Titre sur l’image","Sous-titre / Prix","Badge"];
+function pdjLabels(pre,on){var L=on?["🥗 Entrée du jour","🍽️ Plat du jour","🍮 Dessert du jour"]:[pre==="s"?"Titre":"Titre sur l’image","Sous-titre / Prix","Badge"];
+  $(pre+"-badge").placeholder=on?"Vide = « À découvrir en salle »":"Ex. Ce midi";
   document.querySelector('label[for="'+pre+'-title"]').textContent=L[0];document.querySelector('label[for="'+pre+'-subtitle"]').textContent=L[1];document.querySelector('label[for="'+pre+'-badge"]').textContent=L[2];}
 function renderTpl(){$("tplBar").innerHTML=TPLS.map(function(t){return '<button class="chip'+(t.id===tpl?" on":"")+'" data-tpl="'+t.id+'">'+esc(t.label)+"</button>";}).join("");}
 function renderPhotos(){$("photoBar").innerHTML=PHOTOS.map(function(p){return '<button class="ph'+(story.photo===p.key?" on":"")+'" data-ph="'+p.key+'"><img src="'+p.src+'" alt="'+esc(p.label)+'"><div>'+esc(p.label)+"</div></button>";}).join("");
@@ -772,7 +772,7 @@ function renderBadges(){$("badgeBar").innerHTML=BADGES.map(function(b){return '<
 function renderDishSelect(){$("s-dish").innerHTML='<option value="">Choisir un plat</option>'+site.dishes.filter(function(x){return x.on&&x.name.trim();}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name+" · "+x.price)+"</option>";}).join("");}
 function fillStory(){$("s-title").value=story.title;$("s-subtitle").value=story.subtitle;$("s-badge").value=story.badge;}
 function renderStoryAll(){pdjLabels("s",tpl==="plat");$("badgeBar").classList.toggle("hide",tpl==="plat");renderTpl();renderPhotos();renderBadges();renderDishSelect();fillStory();draw();renderHist();$("pngBox").classList.add("hide");}
-function caption(){if(tpl==="plat"){var d=pdjData(pdjDataFrom(story)),P=["🍽️ Le plat du jour chez O Naco"+(d.has?" : "+d.title:"")];if(d.has&&d.detail)P.push(d.detail+(d.price?" · "+d.price:""));else if(d.price)P.push(d.price);if(d.menuLine||d.menuPrice)P.push("Menu du jour : "+[d.menuLine,d.menuPrice].filter(Boolean).join(" · "));P.push("","Toute la carte : "+SITE,HANDLE+" · Le Perreux-sur-Marne","",HASHTAGS+" #PlatDuJour #MenuDuJour");return P.join("\n");}
+function caption(){if(tpl==="plat"){return pdjText(pdjDataFrom(story),"Toute la carte : "+SITE)+"\n\n"+HASHTAGS+" #MenuDuJour #PlatDuJour";}
   var L=[story.title];if(story.subtitle.trim())L.push(story.subtitle);L.push("","La carte : "+SITE,HANDLE+" · Le Perreux-sur-Marne","",HASHTAGS);return L.join("\n");}
 $("tplBar").addEventListener("click",function(e){var b=e.target.closest("[data-tpl]");if(!b)return;tpl=b.dataset.tpl;var t=TPLS.filter(function(x){return x.id===tpl;})[0],f=clone(t.f);
   if(tpl==="nouveau"){var n=site.dishes.filter(function(x){return x.added&&x.name.trim();})[0];f.subtitle=n?n.name+(n.price?" · "+n.price:""):"";}
@@ -781,7 +781,7 @@ $("tplBar").addEventListener("click",function(e){var b=e.target.closest("[data-t
 $("photoBar").addEventListener("click",function(e){var b=e.target.closest("[data-ph]");if(!b)return;story.photo=b.dataset.ph;renderPhotos();draw();});
 $("badgeBar").addEventListener("click",function(e){var b=e.target.closest("[data-badge]");if(!b)return;story.badge=b.dataset.badge;$("s-badge").value=story.badge;renderBadges();draw();});
 ["title","subtitle","badge"].forEach(function(k){$("s-"+k).addEventListener("input",function(e){story[k]=e.target.value;if(k==="badge")renderBadges();draw();});});
-$("s-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x&&tpl==="plat"){story.title=x.name;story.subtitle=x.note;story.badge=x.price;fillStory();draw();e.target.value="";return;}if(x){story.subtitle=x.name+" · "+x.price;$("s-subtitle").value=story.subtitle;draw();}e.target.value="";});
+$("s-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x&&tpl==="plat"){story[x.cat==="Entrées"?"title":x.cat==="Desserts"?"badge":"subtitle"]=x.name;fillStory();draw();e.target.value="";return;}if(x){story.subtitle=x.name+" · "+x.price;$("s-subtitle").value=story.subtitle;draw();}e.target.value="";});
 $("fileIn").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){var im=new Image();im.onload=function(){customImg=im;story.photo="perso";renderPhotos();draw();say("Photo ajoutée ✓");};im.src=String(r.result);};r.readAsDataURL(f);e.target.value="";});
 function keepStory(){var c=$("story"),thumb="";try{var t=document.createElement("canvas");t.width=135;t.height=240;t.getContext("2d").drawImage(c,0,0,135,240);thumb=t.toDataURL("image/jpeg",0.7);}catch(e){}
@@ -903,7 +903,7 @@ var HT={
  li:"#Restauration #CuisinePortugaise #LePerreuxSurMarne #ValDeMarne #DejeunerDAffaires",
  gg:""};
 var PTPLS=[
- {id:"pdj",label:"🍽️ Plat du jour (visuel constant)",f:{title:"",subtitle:"",badge:"",photo:"salle"},body:"",tags:"#PlatDuJour #MenuDuJour"},
+ {id:"pdj",label:"🍽️ Menu du jour (visuel constant)",f:{title:"",subtitle:"",badge:"",photo:"salle"},body:"",tags:"#PlatDuJour #MenuDuJour"},
  {id:"signature",label:"Plat signature",f:{title:"Naco na pedra",subtitle:"Sur pierre chaude · 29 €",badge:"La signature",photo:"salle"},
   body:"Notre plat signature : le naco na pedra. La viande arrive sur la pierre brûlante et vous la saisissez à table, à votre goût, avec frites et salade.",tags:"#NacoNaPedra"},
  {id:"mer",label:"Morue & poulpe",f:{title:"L’Algarve, au Perreux",subtitle:"Poulpe ou morue à l’algarveiro · 28–29 €",badge:"Côté mer",photo:"salle"},
@@ -920,9 +920,10 @@ var PTPLS=[
   body:"",tags:""},
  {id:"libre",label:"Post libre",f:{title:"Un petit mot de la maison",subtitle:"",badge:"",photo:"facade"},body:"",tags:""}];
 var ALCO=["vin","vins","porto","champagne","cocktail","cocktails","biere","bieres","sangria","apero","aperitif","digestif","alcool","whisky","rhum","vodka","dom perignon","cartuxa","verre de","grands crus","trinquer","ginjinha","vinho"];
-function pdjBody(){var d=pdjData(site.pdj),L=[];if(d.has)L.push("Aujourd’hui en cuisine : "+d.title+(d.detail?" ("+d.detail+")":"")+(d.price?" — "+d.price:"")+". Cuisiné ce matin, à déguster en salle.");else L.push("Chaque matin, la cuisine d’O Naco prépare un plat du jour : demandez la suggestion du jour en salle.");
-  if(d.menuLine||d.menuPrice)L.push("Menu du jour : "+[d.menuLine,d.menuPrice].filter(Boolean).join(" · ")+".");return L.join("\n");}
-function pdjPost(net){return {net:net||"ig",tpl:"pdj",title:site.pdj.name,subtitle:site.pdj.detail,badge:site.pdj.price,photo:site.pdjPhoto==="perso"&&!pdjImg?"salle":site.pdjPhoto,body:pdjBody(),tags:"#PlatDuJour #MenuDuJour",cta:true};}
+function pdjLines(d){return d.rows.map(function(r){return "• "+r.label+" : "+(r.set?r.v:"à découvrir en salle");});}
+function pdjText(src,tail){var d=pdjData(src),L=["🍽️ Le menu du jour chez O Naco"+(d.menuLine||d.menuPrice?" — "+[d.menuLine,d.menuPrice].filter(Boolean).join(" · "):"")];L=L.concat(pdjLines(d));L.push(d.has?"Cuisiné ce matin, à déguster en salle.":"Cuisiné chaque matin, à découvrir en salle & sur "+HANDLE+".");if(tail)L.push("",tail);return L.join("\n");}
+function pdjBody(src){var d=pdjData(src||site.pdj);return pdjLines(d).join("\n")+"\n"+(d.has?"Cuisiné ce matin, à déguster en salle.":"Cuisiné chaque matin, à découvrir en salle.");}
+function pdjPost(net){return {net:net||"ig",tpl:"pdj",title:site.pdj.entree||"",subtitle:site.pdj.name||"",badge:site.pdj.dessert||"",photo:site.pdjPhoto==="perso"&&!pdjImg?"salle":site.pdjPhoto,body:pdjBody(),tags:"#PlatDuJour #MenuDuJour",cta:true};}
 var post=load("onaco-post-v1",null)||pdjPost("ig");
 var postEdited=false,postHist=load("onaco-posts-v1",[]),postImg=null;
 function netOf(id){return NETS.filter(function(n){return n.id===id;})[0]||NETS[0];}
@@ -952,14 +953,14 @@ function drawPost(c,img,W,H,title,subtitle,badge){
   ctx.font="400 "+Math.round(28*u)+"px "+SANS;ctx.fillStyle="rgba(250,246,240,0.85)";ctx.fillText(SITE_SHORT+"  ·  Le Perreux-sur-Marne",W/2,H-Math.round(24*u));
 }
 function postPhoto(){if(post.photo==="perso")return postImg;var im=imgs[post.photo];return im&&im.complete&&im.naturalWidth>0?im:null;}
-function drawPostNow(){var n=netOf(post.net);if(post.tpl==="pdj"){drawPlatDuJour($("postCanvas"),n.W,n.H,{img:postPhoto(),data:pdjDataFrom(post)});$("postFmt").textContent=n.icon+" "+n.label+" · "+n.fmt+" · visuel constant Plat du jour";return;}drawPost($("postCanvas"),postPhoto(),n.W,n.H,post.title,post.subtitle,post.badge);$("postFmt").textContent=n.icon+" "+n.label+" · "+n.fmt;}
+function drawPostNow(){var n=netOf(post.net);if(post.tpl==="pdj"){drawPlatDuJour($("postCanvas"),n.W,n.H,{img:postPhoto(),data:pdjDataFrom(post)});$("postFmt").textContent=n.icon+" "+n.label+" · "+n.fmt+" · visuel constant Menu du jour";return;}drawPost($("postCanvas"),postPhoto(),n.W,n.H,post.title,post.subtitle,post.badge);$("postFmt").textContent=n.icon+" "+n.label+" · "+n.fmt;}
 function hasAlcohol(t){var x=" "+norm(t).replace(/[^a-z0-9]+/g," ")+" ";return ALCO.filter(function(w){return x.indexOf(" "+w+" ")>=0;});}
 function buildCaption(netId){
   var n=netOf(netId),t=ptplOf(post.tpl),body=String(post.body||"").trim(),L=[],tags=(HT[netId]+" "+(netId==="ig"||netId==="fb"?(post.tags||""):"")).trim();
   if(post.tpl==="horaires"&&!body)body="Nos horaires :\n"+hoursText();
   if(post.tpl==="merci"&&site.google&&netId!=="gg")body+="\n\nVous êtes passé(e) récemment ? Votre avis nous aide beaucoup : "+site.google;
   var head=post.title+(post.subtitle.trim()?" — "+post.subtitle:"");
-  if(post.tpl==="pdj"){var pd=pdjData(pdjDataFrom(post));head="🍽️ Le plat du jour chez O Naco"+(pd.has?" : "+pd.title:"");}
+  if(post.tpl==="pdj"){var pd=pdjData(pdjDataFrom(post));head="🍽️ Le menu du jour chez O Naco"+(pd.menuLine||pd.menuPrice?" — "+[pd.menuLine,pd.menuPrice].filter(Boolean).join(" · "):"");body=pdjBody(pdjDataFrom(post));}
   if(netId==="ig"){L.push(head,"",body);if(post.cta)L.push("","📍 Le Perreux-sur-Marne · La carte : lien en bio","Réservez votre table en message privé ou par téléphone.");}
   else if(netId==="fb"){L.push(head,"",body);if(post.cta)L.push("","📍 O Naco · Le Perreux-sur-Marne","👉 La carte et nos horaires : "+SITE);}
   else if(netId==="li"){L.push(head,"","Chez O Naco, restaurant portugais au Perreux-sur-Marne (94), on cuisine comme à la maison.","",body);if(post.cta)L.push("","Déjeuner d’équipe, repas client ou table entre collègues : nous vous accueillons du mardi au dimanche.","La carte : "+SITE);}
@@ -1008,7 +1009,7 @@ $("ptplBar").addEventListener("click",function(e){var b=e.target.closest("[data-
 $("postPhotos").addEventListener("click",function(e){var b=e.target.closest("[data-pph]");if(!b)return;post.photo=b.dataset.pph;savePost();renderPostUI();});
 ["title","subtitle","badge","body"].forEach(function(k){$("p-"+k).addEventListener("input",function(e){post[k]=e.target.value;savePost();drawPostNow();renderPostCaption(false);});});
 $("p-cta").addEventListener("change",function(e){post.cta=e.target.checked;savePost();renderPostCaption(false);});
-$("p-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x&&post.tpl==="pdj"){post.title=x.name;post.subtitle=x.note;post.badge=x.price;savePost();renderPostUI();e.target.value="";return;}if(x){post.subtitle=x.name+" · "+x.price;$("p-subtitle").value=post.subtitle;savePost();drawPostNow();renderPostCaption(false);}e.target.value="";});
+$("p-dish").addEventListener("change",function(e){var x=site.dishes.filter(function(y){return y.id===e.target.value;})[0];if(x&&post.tpl==="pdj"){post[x.cat==="Entrées"?"title":x.cat==="Desserts"?"badge":"subtitle"]=x.name;savePost();renderPostUI();e.target.value="";return;}if(x){post.subtitle=x.name+" · "+x.price;$("p-subtitle").value=post.subtitle;savePost();drawPostNow();renderPostCaption(false);}e.target.value="";});
 $("pFileIn").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){var im=new Image();im.onload=function(){postImg=im;post.photo="perso";renderPostUI();say("Photo ajoutée ✓");};im.src=String(r.result);};r.readAsDataURL(f);e.target.value="";});
 $("postText").addEventListener("input",function(){postEdited=true;renderChecks();});
@@ -1029,14 +1030,14 @@ var PDJ_FMT={ig:{W:1080,H:1350,n:"instagram-1080x1350"},gg:{W:1200,H:900,n:"goog
 function pdjImgFor(k){if(k==="perso")return pdjImg;var im=imgs[k];return im&&im.complete&&im.naturalWidth>0?im:null;}
 function pdjQr(ctx,x,y,s){var m=makeQr(SITE);if(m)paintQr(ctx,m,x,y,s);}
 function drawPdjMini(){drawPlatDuJour($("pdjCanvas"),1080,1350,{img:pdjImgFor(site.pdjPhoto),data:site.pdj});}
-function renderPdj(){["name","detail","price","menuLine","menuPrice"].forEach(function(k){var el=$("pdj-"+k);if(el&&document.activeElement!==el)el.value=site.pdj[k]||"";});
+function renderPdj(){["entree","name","dessert","menuLine","menuPrice"].forEach(function(k){var el=$("pdj-"+k);if(el&&document.activeElement!==el)el.value=site.pdj[k]||"";});
   $("pdjPhotos").innerHTML=PHOTOS.map(function(p){return '<button class="ph'+(site.pdjPhoto===p.key?" on":"")+'" data-pdjph="'+p.key+'"><img src="'+p.src+'" alt="'+esc(p.label)+'"><div>'+esc(p.label)+"</div></button>";}).join("");
   $("pdjUplLabel").classList.toggle("on",site.pdjPhoto==="perso");$("pdjUplLabel").firstChild.nodeValue=site.pdjPhoto==="perso"?"📱 Photo du plat choisie — en changer":"📱 Importer la photo du plat";drawPdjMini();}
 function applyPdjEverywhere(silent){saveSite();
   if(site.pdjPhoto==="perso"&&pdjImg){customImg=pdjImg;postImg=pdjImg;}
   tpl="plat";story=pdjStory();if(story.photo==="perso"&&!customImg)story.photo="salle";renderStoryAll();
   var keepNet=post&&post.net?post.net:"ig";post=pdjPost(keepNet);if(site.pdjPhoto==="perso"&&postImg)post.photo="perso";postEdited=false;savePost();renderPostUI();
-  renderPreview();renderPdj();if(!silent)say("Plat du jour appliqué partout ✓ (site, Insta, Google, Story)");}
+  renderPreview();renderPdj();if(!silent)say("Menu du jour appliqué partout ✓ (site, Insta, Google, Story)");}
 $("pdjBlk").addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.pdj;if(!k)return;site.pdj[k]=e.target.value;saveSite();drawPdjMini();renderPreview();});
 $("pdjPhotos").addEventListener("click",function(e){var b=e.target.closest("[data-pdjph]");if(!b)return;site.pdjPhoto=b.dataset.pdjph;saveSite();renderPdj();renderPreview();});
 $("pdjFileIn").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
@@ -1044,7 +1045,7 @@ $("pdjFileIn").addEventListener("change",function(e){var f=e.target.files&&e.tar
     try{var c=document.createElement("canvas"),sc=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);pdjImgData=c.toDataURL("image/jpeg",0.8);save("onaco-pdj-photo",pdjImgData);}catch(err){pdjImgData=null;}
     saveSite();renderPdj();renderPreview();say("Photo du plat ajoutée ✓");};im.src=String(r.result);};r.readAsDataURL(f);e.target.value="";});
 $("pdjApply").addEventListener("click",function(){applyPdjEverywhere(false);});
-$("pdjClear").addEventListener("click",function(){site.pdj.name="";site.pdj.detail="";site.pdj.price="";applyPdjEverywhere(true);say("Plat du jour vidé : le visuel par défaut est remis ✓");});
+$("pdjClear").addEventListener("click",function(){site.pdj.entree="";site.pdj.name="";site.pdj.dessert="";applyPdjEverywhere(true);say("Menu du jour vidé : le visuel par défaut est remis ✓");});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pdjdl]");if(!b)return;var f=PDJ_FMT[b.dataset.pdjdl],c=document.createElement("canvas");
   drawPlatDuJour(c,f.W,f.H,{img:pdjImgFor(site.pdjPhoto),data:site.pdj,blank:b.dataset.pdjdl==="flyer",qr:b.dataset.pdjdl==="flyer"?pdjQr:null});
   try{var name="plat-du-jour-onaco-"+f.n+".png";if(c.toBlob){c.toBlob(function(bl){if(bl){var u=URL.createObjectURL(bl);downloadUrl(name,u);setTimeout(function(){URL.revokeObjectURL(u);},60000);}else downloadUrl(name,c.toDataURL("image/png"));},"image/png");}else downloadUrl(name,c.toDataURL("image/png"));say("Visuel Plat du jour prêt ✓");}
