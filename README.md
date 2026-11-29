@@ -15,9 +15,16 @@ Le menu officiel n’indique pas l’adresse complète, le téléphone ni les ho
 
 ## Appli du restaurateur (`studio.html`)
 
-5 onglets, tout fonctionne hors ligne et s’enregistre sur l’appareil :
+5 onglets + visuel constant « Plat du jour », tout fonctionne hors ligne et s’enregistre sur l’appareil :
 - 🏠 Mon site — infos, horaires, carte (37 plats), export `index.html`
 - 📸 Créer une Story — 1080×1920 PNG + légende
 - 🗓️ Mes idées & Calendrier — 14 jours, bouton « En faire un post »
 - 📣 Posts réseaux — Instagram 1080×1350, Facebook 1200×630, LinkedIn 1200×627, Post Google 1200×900 : image PNG + texte + hashtags adaptés à chaque réseau, contrôle Loi Évin / remises / contrepartie d’avis, historique
 - ⭐ Fiche Google & Avis — checklist 15 étapes, 3 QR codes, assistant de réponse aux avis
+
+## Visuel constant « Plat du jour »
+
+Un seul cadre graphique partout (bleu nuit #1B2A3D, ruban terre cuite #C8763E, fond crème #FAF6F0, filet doré, serif O Naco, pied `@onaco_restaurant · maxmenrealten.github.io/ONACO-`) :
+- Site (`index.html`) : encart « Plat du jour » juste sous la photo d’accueil. Par défaut : « Le Plat du jour · Cuisiné chaque matin · Demandez la suggestion du jour en salle ou suivez @onaco_restaurant » et le ruban « Menu du jour · Entrée + Plat + Dessert · 19 € ».
+- Appli (`studio.html` › 🏠 Mon site › 🍽️ Plat du jour) : nom du plat, accompagnement, prix, formule du menu, photo ; bouton « Appliquer partout » (site exporté + Instagram 1080×1350 + Post Google 1200×900 + Story 1080×1920) et flyer A5 imprimable avec QR code vers le site.
+- Code partagé : `js/onaco-plat-du-jour.js` (le même code est intégré dans `studio.html`).
